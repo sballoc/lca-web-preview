@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Late Checkout Agency | Web Preview</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300492C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2346CC73'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lca-tokens.css">
+  <style>
+    :root {
+      --bar-h: 34px;
+      --bg: #0D1316;
+      --panel: rgba(16, 23, 27, 0.97);
+      --trigger-bg: rgba(255, 255, 255, 0.05);
+      --line: rgba(242, 241, 238, 0.14);
+      --text: #F2F1EE;
+      --muted: #8FA0A6;
+      --hover: rgba(70, 204, 115, 0.12);
+      --active: rgba(70, 204, 115, 0.18);
+      --accent: #46CC73;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+      font-size: 12px;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ultra-slim 34px top bar so the top-right dropdown never covers page CTAs */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--bar-h);
+      padding: 0 10px 0 14px;
+      background-color: var(--bg);
+      border-bottom: 1px solid rgba(242, 241, 238, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 60;
+    }
+
+    body.immersive .topbar {
+      background: transparent;
+      border-bottom-color: transparent;
+      pointer-events: none;
+    }
+
+    body.immersive .topbar-label {
+      opacity: 0;
+    }
+
+    body.immersive .switcher {
+      pointer-events: auto;
+    }
+
+    .topbar-label {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(143, 160, 166, 0.68);
+      user-select: none;
+      transition: opacity 140ms ease;
+    }
+
+    iframe {
+      position: fixed;
+      top: var(--bar-h);
+      left: 0;
+      width: 100%;
+      height: calc(100% - var(--bar-h));
+      border: 0;
+      background-color: #F2F1EE;
+      transition: top 160ms ease, height 160ms ease;
+    }
+
+    body.immersive iframe {
+      top: 0;
+      height: 100%;
+    }
+
+    /* Small Top-Right Dropdown */
+    .switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .control-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background-color: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 2px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .step-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .step-btn:hover {
+      background-color: var(--hover);
+      color: var(--text);
+    }
+
+    .trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 22px;
+      padding: 0 8px;
+      background-color: var(--trigger-bg);
+      color: var(--text);
+      border: 0;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 400;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 120ms ease;
+    }
+
+    .trigger:hover {
+      background-color: var(--hover);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px rgba(70, 204, 115, 0.55);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .count {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .chev {
+      width: 12px;
+      height: 12px;
+      color: var(--muted);
+      transition: rotate 140ms ease;
+      flex-shrink: 0;
+    }
+
+    .switcher.open .chev {
+      rotate: 180deg;
+    }
+
+    .menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 316px;
+      max-height: calc(100vh - 52px);
+      overflow-y: auto;
+      padding: 8px;
+      background-color: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 44px rgba(4, 12, 9, 0.62);
+      display: none;
+    }
+
+    .switcher.open .menu {
+      display: block;
+    }
+
+    .group + .group {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+    }
+
+    .group-label {
+      padding: 3px 8px 5px;
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 110ms ease;
+    }
+
+    .item:hover {
+      background-color: var(--hover);
+    }
+
+    .item[aria-current="true"] {
+      background-color: var(--active);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 9px;
+      text-transform: uppercase;
+      background-color: var(--accent);
+      color: #062516;
+      font-weight: 600;
+    }
+
+    .tag-muted {
+      background-color: rgba(242, 241, 238, 0.14);
+      color: var(--muted);
+    }
+
+    .key {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      color: var(--muted);
+      min-width: 14px;
+      text-align: right;
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      padding: 7px 8px 2px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .foot-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .foot a,
+    .foot button {
+      color: var(--accent);
+      background: transparent;
+      border: 0;
+      font: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .foot a:hover,
+    .foot button:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 560px) {
+      .topbar-label {
+        display: none;
+      }
+      .topbar {
+        justify-content: flex-end;
+        padding: 0 8px;
+      }
+      .menu {
+        width: min(310px, calc(100vw - 16px));
+      }
+      .trigger {
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="topbar-label">LCA Web Preview</span>
+
+    <div class="switcher" id="switcher">
+      <div class="control-cluster">
+        <button class="step-btn" id="prevView" type="button" title="Previous view ([)" aria-label="Previous deliverable ([)">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>
+        </button>
+        <button class="trigger" id="trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="current">Flagship Homepage</span>
+          <span class="count" id="count">1/5</span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <button class="step-btn" id="nextView" type="button" title="Next view (])" aria-label="Next deliverable (])">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+        </button>
+      </div>
+      <div class="menu" id="menu" role="menu"></div>
+    </div>
+  </header>
+
+  <iframe id="frame" title="LCA Deliverable Preview"></iframe>
+
+  <script>
+    (function () {
+      var VIEWS = [
+        {
+          group: "Primary Webpages",
+          items: [
+            { id: "home", label: "Flagship Homepage", src: "site/index.html" },
+            { id: "spinout", label: "30-Day Spinout (/spinout)", src: "site/spinout.html" }
+          ]
+        },
+        {
+          group: "Homepage Variations",
+          items: [
+            { id: "alt-b", label: "Alt B: Editorial Risograph", src: "site/alt-b-swiss.html" },
+            { id: "alt-c", label: "Alt C: Nocturnal Gallery", src: "site/alt-c-dark-gallery.html" },
+            { id: "alt-d", label: "Alt D: Architectural Node Grid", src: "site/alt-d-wireframe.html" }
+          ]
+        }
+      ];
+
+      var flat = [];
+      VIEWS.forEach(function (g) {
+        g.items.forEach(function (it) { flat.push(it); });
+      });
+
+      var frame = document.getElementById("frame");
+      var switcher = document.getElementById("switcher");
+      var trigger = document.getElementById("trigger");
+      var menu = document.getElementById("menu");
+      var currentEl = document.getElementById("current");
+      var countEl = document.getElementById("count");
+      var prevBtn = document.getElementById("prevView");
+      var nextBtn = document.getElementById("nextView");
+
+      var n = 0;
+      VIEWS.forEach(function (g) {
+        var wrap = document.createElement("div");
+        wrap.className = "group";
+        var gl = document.createElement("div");
+        gl.className = "group-label";
+        gl.textContent = g.group;
+        wrap.appendChild(gl);
+
+        g.items.forEach(function (item) {
+          n += 1;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "item";
+          b.dataset.id = item.id;
+          b.setAttribute("role", "menuitem");
+          var left = document.createElement("span");
+          left.textContent = item.label;
+          if (item.tag) {
+            var t = document.createElement("span");
+            t.className = item.mutedTag ? "tag tag-muted" : "tag";
+            t.textContent = item.tag;
+            left.appendChild(t);
+          }
+          var k = document.createElement("span");
+          k.className = "key";
+          k.textContent = String(n);
+          b.appendChild(left);
+          b.appendChild(k);
+          b.addEventListener("click", function () {
+            show(item.id);
+            closeMenu();
+          });
+          wrap.appendChild(b);
+        });
+        menu.appendChild(wrap);
+      });
+
+      var foot = document.createElement("div");
+      foot.className = "foot";
+      foot.innerHTML = '<span>Keys 1-5 or [ ]</span><span class="foot-actions"><button type="button" id="toggleBar">Float pill</button><a id="newtab" href="site/index.html" target="_blank" rel="noopener noreferrer">New tab &nearr;</a></span>';
+      menu.appendChild(foot);
+      var newtab = document.getElementById("newtab");
+      var toggleBar = document.getElementById("toggleBar");
+
+      toggleBar.addEventListener("click", function () {
+        var on = document.body.classList.toggle("immersive");
+        toggleBar.textContent = on ? "Dock bar" : "Float pill";
+      });
+
+      var curIdx = 0;
+
+      function syncUi(idx) {
+        curIdx = idx;
+        var v = flat[idx];
+        currentEl.textContent = v.label;
+        countEl.textContent = (idx + 1) + "/" + flat.length;
+        newtab.href = v.src;
+        document.title = v.label + " | LCA Web Preview";
+        menu.querySelectorAll(".item").forEach(function (b) {
+          b.setAttribute("aria-current", b.dataset.id === v.id ? "true" : "false");
+        });
+        if (location.hash.slice(1) !== v.id && history.replaceState) {
+          history.replaceState(null, "", "#" + v.id);
+        }
+      }
+
+      function focusFrame() {
+        try {
+          if (frame.contentWindow) frame.contentWindow.focus();
+        } catch (err) {}
+      }
+
+      function show(id) {
+        var idx = flat.findIndex(function (v) { return v.id === id; });
+        if (idx < 0) idx = 0;
+        var v = flat[idx];
+        syncUi(idx);
+        if (frame.getAttribute("src") !== v.src) {
+          frame.setAttribute("src", v.src);
+        } else {
+          focusFrame();
+        }
+      }
+
+      function step(delta) {
+        var nextIdx = (curIdx + delta + flat.length) % flat.length;
+        show(flat[nextIdx].id);
+      }
+
+      function closeMenu() {
+        switcher.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+        focusFrame();
+      }
+
+      function handleKey(e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea") return;
+        if (e.key === "Escape") {
+          closeMenu();
+          return;
+        }
+        if (e.key === "[") {
+          e.preventDefault();
+          step(-1);
+          return;
+        }
+        if (e.key === "]") {
+          e.preventDefault();
+          step(1);
+          return;
+        }
+        var k = parseInt(e.key, 10);
+        if (k >= 1 && k <= flat.length) {
+          show(flat[k - 1].id);
+          closeMenu();
+        }
+      }
+
+      trigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = switcher.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      prevBtn.addEventListener("click", function () { step(-1); });
+      nextBtn.addEventListener("click", function () { step(1); });
+      document.addEventListener("click", function (e) {
+        if (!switcher.contains(e.target)) closeMenu();
+      });
+      document.addEventListener("keydown", handleKey);
+
+      frame.addEventListener("load", function () {
+        try {
+          if (frame.contentWindow && frame.contentWindow.document) {
+            frame.contentWindow.document.addEventListener("keydown", handleKey);
+            frame.contentWindow.document.addEventListener("click", function () {
+              if (switcher.classList.contains("open")) closeMenu();
+            });
+            var path = frame.contentWindow.location.pathname || "";
+            var matched = flat.findIndex(function (v) {
+              return path.endsWith("/" + v.src) || path === v.src;
+            });
+            if (matched >= 0 && matched !== curIdx) {
+              syncUi(matched);
+            }
+          }
+          focusFrame();
+        } catch (err) {}
+      });
+
+      window.addEventListener("hashchange", function () {
+        var hid = location.hash.slice(1);
+        if (hid) show(hid);
+      });
+
+      show(location.hash.slice(1) || "home");
+    })();
+  </script>
+</body>
+</html>

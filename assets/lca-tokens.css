@@ -1,0 +1,137 @@
+/* Late Checkout Agency (LCA) : Official Brand Tokens, Fonts & Risograph Surfaces */
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./fonts/SuisseIntl-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./fonts/SuisseIntl-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Intl Mono";
+  src: url("./fonts/SuisseIntlMono-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Exposure";
+  src: url("./fonts/Exposure-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Exposure";
+  src: url("./fonts/Exposure-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Exposure";
+  src: url("./fonts/Exposure-Bold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Exposure";
+  src: url("./fonts/Exposure-BoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Typography */
+  --font-sans: "Suisse Intl", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-serif: "Exposure", Georgia, serif;
+  --font-mono: "Suisse Intl Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Official LCA Primary Palette (LCA-Colors.pdf + latecheckout.agency) */
+  --lca-forest: #00492C;
+  --lca-forest-deep: #042F1D;
+  --lca-forest-mid: #085E3B;
+  --lca-energy: #46CC73;
+  --lca-energy-bright: #5EE089;
+  --lca-energy-ink: #062516;
+  --lca-black: #1C2428;
+  --lca-night: #11171A;
+  --lca-slate-card: #161F24;
+  --lca-paper: #F2F1EE;
+  --lca-surface: #F9F9F7;
+  --lca-paper-inset: #E6E4DD;
+
+  /* Official LCA Secondary Palette */
+  --lca-maroon: #591D15;
+  --lca-ochre: #D49F62;
+  --lca-navy: #143652;
+  --lca-sky: #8BD7F1;
+
+  /* Text & Hairlines */
+  --lca-ink: #171E22;
+  --lca-ink-2: #3F474B;
+  --lca-muted: #626A6E;
+  --lca-line: #D4D2CA;
+  --lca-line-strong: #B9B7AE;
+  --lca-on-dark: #F3F2EE;
+  --lca-on-dark-2: #B9C3C7;
+  --lca-on-dark-muted: #828E93;
+  --lca-line-dark: rgba(242, 241, 238, 0.13);
+  --lca-line-forest: rgba(70, 204, 115, 0.22);
+
+  /* 4/8px Spacing Scale */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-gutter: 16px;
+  --space-card: 28px;
+  --space-card-lg: 36px;
+  --space-page: 48px;
+  --space-section: 112px;
+
+  /* Nested Radius Family */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lca-riso-surface {
+  position: relative;
+}
+
+.lca-riso-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("./textures/riso-grain.png");
+  background-size: 320px 320px;
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
+  border-radius: inherit;
+}
+
+.lca-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}

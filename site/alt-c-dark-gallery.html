@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Late Checkout Agency - The Product Firm for the Agent Era</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300492C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2346CC73'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/lca-tokens.css">
+  <style>
+    :root {
+      --bg-page: #0F1716;
+      --bg-pill: #152320;
+      --bg-card: #14201E;
+      --bg-proof: #06281A;
+      --bg-notes: #111A1D;
+      --bg-photo-1: #0D1615;
+      --bg-photo-2: #0D1615;
+
+      --ink-bright: #F4F3EF;
+      --ink-white: #FFFFFF;
+      --ink-btn: #062516;
+      --ink-body: #B3C2C5;
+      --ink-nav: #BAC7CA;
+      --ink-tag: #46CC73;
+      --ink-cap: #CFD9DC;
+      --ink-eyebrow: #8BD7F1;
+      --ink-note: #8FA0A4;
+
+      --line-cap: rgba(70, 204, 115, 0.22);
+      --line-card: rgba(242, 241, 238, 0.12);
+      --line-portrait: rgba(70, 204, 115, 0.28);
+
+      --gutter: 40px;
+      --gap: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 23px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Section Tags */
+    .section-tag {
+      display: inline-block;
+      background-color: rgba(70, 204, 115, 0.14);
+      border: 1px solid rgba(70, 204, 115, 0.34);
+      color: var(--ink-tag);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    /* Primary LCA Energy Button */
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #46CC73;
+      color: var(--ink-btn);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 120ms ease, background-color 120ms ease;
+    }
+
+    .btn-white:hover {
+      background-color: #5EE089;
+      color: #062516;
+    }
+
+    .btn-white:active {
+      transform: translateY(1px);
+      color: #000000;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      padding: 15px var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-mark {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink-white);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      background-color: var(--bg-pill);
+      padding: 12px 14px;
+      border-radius: 5px;
+    }
+
+    .nav-pill-mark {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink-body);
+    }
+
+    .nav-pill a {
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--ink-nav);
+      transition: color 150ms ease;
+    }
+
+    .nav-pill a:hover,
+    .nav-pill a:focus-visible {
+      color: var(--ink-bright);
+      outline: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 135px;
+      padding-bottom: 160px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-eyebrow);
+      text-transform: uppercase;
+      margin-bottom: 45px;
+    }
+
+    .hero-statement {
+      font-family: var(--font-serif);
+      font-size: 96px;
+      line-height: 106px;
+      font-weight: 400;
+      letter-spacing: -3px;
+      color: var(--ink-bright);
+      margin-bottom: 50px;
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 18px;
+      margin-bottom: -14px;
+    }
+
+    .line-inner {
+      display: block;
+    }
+
+    .hero-cta-wrap {
+      margin-bottom: 80px;
+    }
+
+    .hero-photo-frame {
+      width: 100%;
+      height: 640px;
+      background-color: var(--bg-photo-1);
+      border: 1px solid rgba(70, 204, 115, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Offer Chapter */
+    .offer-section {
+      padding-bottom: 160px;
+    }
+
+    .offer-grid {
+      margin-top: 65px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    .offer-lead {
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-bright);
+      max-width: 350px;
+    }
+
+    .offer-body-col {
+      max-width: 565px;
+    }
+
+    .offer-body {
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    .offer-cta-wrap {
+      margin-top: 45px;
+    }
+
+    /* Spinouts Chapter */
+    .spinouts-section {
+      padding-bottom: 160px;
+    }
+
+    .spinouts-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+
+    .spinout-card {
+      display: block;
+    }
+
+    .spinout-frame {
+      width: 100%;
+      height: 460px;
+      border: 1px solid rgba(70, 204, 115, 0.26);
+      border-radius: 14px;
+      background-color: #0C1413;
+      padding: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinout-ui {
+      width: 100%;
+      height: 100%;
+      transition: transform 250ms ease;
+      transform-origin: center center;
+    }
+
+    .spinout-card:hover .spinout-ui {
+      transform: scale(1.02);
+    }
+
+    /* Spinout 1 UI: The App Inversion */
+    .ui-card-white {
+      width: 100%;
+      height: 100%;
+      background-color: #F9F9F7;
+      color: #171E22;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+    }
+
+    .ui-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #EFECE5;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: #5F686C;
+      font-size: 12px;
+      line-height: 16px;
+      margin-bottom: 14px;
+    }
+
+    .ui-app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .ui-app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #EFECE5;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+
+    .ui-app-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ui-avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #DFF5E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00492C;
+      flex-shrink: 0;
+    }
+
+    .ui-app-name {
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 600;
+      color: #171E22;
+    }
+
+    .ui-app-sub {
+      font-size: 11px;
+      line-height: 14px;
+      color: #5F686C;
+    }
+
+    .ui-continue-bar {
+      background-color: #00492C;
+      color: #F4F3EF;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* Spinout 2 UI: Multiplayer Agents */
+    .ui-agent-wrap {
+      width: 100%;
+      height: 100%;
+      background-color: #F9F9F7;
+      color: #171E22;
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-sans);
+    }
+
+    .ui-agent-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: #00492C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #46CC73;
+      margin-bottom: 14px;
+    }
+
+    .ui-agent-title {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 600;
+      color: #171E22;
+      margin-bottom: 6px;
+    }
+
+    .ui-agent-desc {
+      font-size: 13px;
+      line-height: 18px;
+      color: #5F686C;
+      max-width: 230px;
+      margin-bottom: 20px;
+    }
+
+    .ui-agent-btn {
+      width: 100%;
+      max-width: 220px;
+      background-color: #46CC73;
+      padding: 11px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      line-height: 16px;
+      font-weight: 600;
+      color: #062516;
+      margin-bottom: 12px;
+    }
+
+    .ui-agent-foot {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 14px;
+      color: #5F686C;
+    }
+
+    /* Spinout 3 UI: Continuous Context */
+    .ui-dashboard {
+      width: 100%;
+      height: 100%;
+      background-color: #F2F1EE;
+      color: #171E22;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1fr 125px;
+      font-family: var(--font-sans);
+      overflow: hidden;
+    }
+
+    .ui-dash-main {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ui-dash-header {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 600;
+      color: #00492C;
+      margin-bottom: 14px;
+    }
+
+    .ui-dash-cols {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #D4D2CA;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 14px;
+      color: #5F686C;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ui-dash-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      padding: 12px 0;
+      border-bottom: 1px solid #D4D2CA;
+      font-size: 12px;
+      line-height: 16px;
+      color: #171E22;
+      align-items: center;
+    }
+
+    .ui-dash-muted {
+      color: #5F686C;
+      font-size: 11px;
+    }
+
+    .ui-dash-side {
+      background-color: #F9F9F7;
+      padding: 18px 12px;
+      border-left: 1px solid #D4D2CA;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ui-dash-side-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 14px;
+      font-weight: 600;
+      color: #00492C;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #D4D2CA;
+    }
+
+    .ui-dash-side-block {
+      font-size: 11px;
+      line-height: 15px;
+      color: #3F474B;
+    }
+
+    .spinout-kicker {
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--ink-cap);
+      text-transform: uppercase;
+    }
+
+    .spinout-name {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 41px;
+      line-height: 45px;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      color: var(--ink-bright);
+      display: inline-block;
+      position: relative;
+    }
+
+    .spinout-name::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-bright);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 250ms ease;
+    }
+
+    .spinout-card:hover .spinout-name::after {
+      transform: scaleX(1);
+    }
+
+    .spinout-copy {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    /* Capabilities Chapter */
+    .capabilities-section {
+      padding-bottom: 160px;
+    }
+
+    .capabilities-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--gap);
+    }
+
+    .cap-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cap-row {
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-cap);
+      padding: 14px 0;
+      position: relative;
+    }
+
+    .cap-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--line-cap);
+      transform-origin: left center;
+    }
+
+    /* Method Chapter */
+    .method-section {
+      padding-bottom: 130px;
+    }
+
+    .method-layout {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 790px;
+      gap: var(--gap);
+      height: 1000px;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--line-portrait);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background-color: var(--bg-photo-1);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      object-position: center;
+      position: relative;
+      top: -6%;
+      will-change: transform;
+    }
+
+    .method-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: var(--gap);
+      height: 100%;
+    }
+
+    .method-card {
+      background-color: var(--bg-card);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .method-art {
+      background-color: #000000;
+      height: 205px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .method-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--line-card);
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+
+    .method-num {
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--ink-bright);
+    }
+
+    .method-copy {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-eyebrow);
+    }
+
+    /* Method Art Details */
+    .art-01 {
+      justify-content: space-between;
+      padding: 24px 0 22px 0;
+    }
+
+    .scoring-pill {
+      background-color: #16161b;
+      border: 1px solid #2a2a2a;
+      color: #8b8b90;
+      font-size: 11px;
+      line-height: 15px;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding-left: 16px;
+      white-space: nowrap;
+    }
+
+    .art-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #1b1b20;
+      border: 1px solid #2c2c33;
+      color: #a3a3aa;
+      font-size: 11px;
+      line-height: 15px;
+      padding: 5px 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .art-02 {
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    .mini-browser-bar {
+      background-color: #1a1a1f;
+      color: #9ca0a8;
+      font-size: 10px;
+      line-height: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #26262e;
+    }
+
+    .mini-browser-body {
+      flex: 1;
+      background-color: #00492C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .mini-session-card {
+      background-color: #F9F9F7;
+      color: #171E22;
+      padding: 12px 16px;
+      border-radius: 6px;
+      width: 210px;
+    }
+
+    .mini-session-title {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: #00492C;
+    }
+
+    .mini-session-sub {
+      font-size: 11px;
+      line-height: 15px;
+      color: #3F474B;
+      margin-top: 2px;
+    }
+
+    .disc-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .disc {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .disc-pale { background-color: #222222; }
+    .disc-mid { background-color: #292930; }
+    .disc-dark { background-color: #303038; }
+
+    /* Proof Strip */
+    .proof-strip {
+      width: 100%;
+      min-height: 130px;
+      background-color: var(--bg-proof);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 24px var(--gutter);
+    }
+
+    .proof-rule-top,
+    .proof-rule-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--ink-white);
+      transform-origin: left center;
+    }
+
+    .proof-rule-top { top: 0; }
+    .proof-rule-bottom { bottom: 0; }
+
+    .proof-inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: nowrap;
+    }
+
+    .proof-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-white);
+      white-space: nowrap;
+    }
+
+    .proof-word-regular {
+      font-family: var(--font-sans);
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 400;
+      color: var(--ink-white);
+    }
+
+    .proof-word-semi {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      line-height: 38px;
+      font-weight: 600;
+      color: var(--ink-white);
+    }
+
+    .proof-word-bold {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      line-height: 38px;
+      font-weight: 700;
+      color: var(--ink-white);
+    }
+
+    /* Field Notes Band */
+    .field-notes-band {
+      width: 100%;
+      height: 760px;
+      background-color: var(--bg-notes);
+      position: relative;
+      overflow: hidden;
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .field-notes-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      z-index: 0;
+    }
+
+    .field-notes-tag-wrap {
+      position: absolute;
+      top: 80px;
+      left: 80px;
+      z-index: 2;
+    }
+
+    .field-notes-list {
+      position: relative;
+      z-index: 2;
+      width: 42%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      text-align: center;
+    }
+
+    .field-note-title {
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-bright);
+    }
+
+    /* Offer Deck Chapter */
+    .offer-deck-section {
+      padding-top: 130px;
+      padding-bottom: 220px;
+      min-height: 555px;
+    }
+
+    .offer-deck-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .offer-deck-left {
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-bright);
+    }
+
+    .offer-deck-right {
+      display: flex;
+      align-items: flex-start;
+      gap: 25px;
+    }
+
+    .offer-deck-num {
+      font-family: var(--font-serif);
+      font-size: 145px;
+      line-height: 145px;
+      font-weight: 400;
+      letter-spacing: -7px;
+      color: var(--ink-bright);
+      flex-shrink: 0;
+    }
+
+    .offer-deck-copy {
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-body);
+      max-width: 290px;
+      padding-top: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-bottom: 40px;
+    }
+
+    .footer-photo-frame {
+      width: 100%;
+      height: 640px;
+      background-color: var(--bg-photo-2);
+      border: 1px solid rgba(70, 204, 115, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .footer-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .footer-closing {
+      margin-top: 130px;
+      display: grid;
+      grid-template-columns: 1fr 180px 180px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .footer-mark {
+      color: var(--ink-white);
+      margin-bottom: 45px;
+      display: inline-flex;
+    }
+
+    .footer-statement {
+      font-family: var(--font-serif);
+      font-size: 96px;
+      line-height: 106px;
+      font-weight: 400;
+      letter-spacing: -3px;
+      color: var(--ink-bright);
+      margin-bottom: 50px;
+    }
+
+    .footer-email {
+      display: block;
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--ink-eyebrow);
+      transition: color 150ms ease;
+    }
+
+    .footer-email:hover {
+      color: var(--ink-bright);
+    }
+
+    .footer-col-head {
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--ink-bright);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-tag);
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--ink-bright);
+      outline: none;
+    }
+
+    .footer-note {
+      margin-top: 30px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--ink-note);
+    }
+
+    /* Motion States (Progressive enhancement via .js-motion on html) */
+    .js-motion .hero-eyebrow {
+      opacity: 0;
+      transition: opacity 250ms ease-out;
+    }
+    .js-motion.is-loaded .hero-eyebrow {
+      opacity: 1;
+    }
+
+    .js-motion .hero-statement .line-inner {
+      transform: translateY(105%);
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-motion.is-loaded .hero-statement .line-mask:nth-child(1) .line-inner {
+      transform: translateY(0);
+      transition-delay: 100ms;
+    }
+    .js-motion.is-loaded .hero-statement .line-mask:nth-child(2) .line-inner {
+      transform: translateY(0);
+      transition-delay: 190ms;
+    }
+    .js-motion.is-loaded .hero-statement .line-mask:nth-child(3) .line-inner {
+      transform: translateY(0);
+      transition-delay: 280ms;
+    }
+
+    .js-motion .hero-cta-wrap {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 300ms ease-out 500ms, transform 300ms ease-out 500ms;
+    }
+    .js-motion.is-loaded .hero-cta-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-motion .hero-photo-frame {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 900ms cubic-bezier(0.25, 1, 0.5, 1) 400ms;
+    }
+    .js-motion .hero-photo-frame img {
+      transform: scale(1.04);
+      transition: transform 900ms cubic-bezier(0.25, 1, 0.5, 1) 400ms;
+    }
+    .js-motion.is-loaded .hero-photo-frame {
+      clip-path: inset(0 0 0 0);
+    }
+    .js-motion.is-loaded .hero-photo-frame img {
+      transform: scale(1);
+    }
+
+    /* Spinouts reveal */
+    .js-motion .spinout-frame {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-motion .spinout-ui {
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease-out;
+    }
+    .js-motion .spinouts-grid.is-visible .spinout-card:nth-child(1) .spinout-frame { clip-path: inset(0 0 0 0); transition-delay: 0ms; }
+    .js-motion .spinouts-grid.is-visible .spinout-card:nth-child(2) .spinout-frame { clip-path: inset(0 0 0 0); transition-delay: 100ms; }
+    .js-motion .spinouts-grid.is-visible .spinout-card:nth-child(3) .spinout-frame { clip-path: inset(0 0 0 0); transition-delay: 200ms; }
+
+    .js-motion .spinouts-grid.is-visible .spinout-card:nth-child(1) .spinout-ui { transform: translateY(0); opacity: 1; transition-delay: 150ms; }
+    .js-motion .spinouts-grid.is-visible .spinout-card:nth-child(2) .spinout-ui { transform: translateY(0); opacity: 1; transition-delay: 250ms; }
+    .js-motion .spinouts-grid.is-visible .spinout-card:nth-child(3) .spinout-ui { transform: translateY(0); opacity: 1; transition-delay: 350ms; }
+
+    .js-motion .spinouts-grid.is-visible .spinout-card:hover .spinout-ui {
+      transform: scale(1.02);
+      transition-delay: 0ms;
+      transition-duration: 250ms;
+    }
+
+    /* Capabilities rule draw */
+    .js-motion .cap-row::after {
+      transform: scaleX(0);
+      transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-motion .capabilities-grid.is-visible .cap-col:nth-child(1) .cap-row::after {
+      transform: scaleX(1);
+      transition-delay: 0ms;
+    }
+    .js-motion .capabilities-grid.is-visible .cap-col:nth-child(2) .cap-row::after {
+      transform: scaleX(1);
+      transition-delay: 120ms;
+    }
+
+    /* Method cards reveal */
+    .js-motion .method-card {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 400ms ease-out, transform 400ms ease-out;
+    }
+    .js-motion .method-cards.is-visible .method-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+    .js-motion .method-cards.is-visible .method-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 120ms; }
+    .js-motion .method-cards.is-visible .method-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 240ms; }
+    .js-motion .method-cards.is-visible .method-card:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 360ms; }
+
+    /* Proof strip reveal */
+    .js-motion .proof-rule-top,
+    .js-motion .proof-rule-bottom {
+      transform: scaleX(0);
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-motion .proof-strip.is-visible .proof-rule-top,
+    .js-motion .proof-strip.is-visible .proof-rule-bottom {
+      transform: scaleX(1);
+    }
+    .js-motion .proof-mark {
+      opacity: 0;
+      transition: opacity 350ms ease-out;
+    }
+    .js-motion .proof-strip.is-visible .proof-mark:nth-child(1) { opacity: 1; transition-delay: 250ms; }
+    .js-motion .proof-strip.is-visible .proof-mark:nth-child(2) { opacity: 1; transition-delay: 310ms; }
+    .js-motion .proof-strip.is-visible .proof-mark:nth-child(3) { opacity: 1; transition-delay: 370ms; }
+    .js-motion .proof-strip.is-visible .proof-mark:nth-child(4) { opacity: 1; transition-delay: 430ms; }
+    .js-motion .proof-strip.is-visible .proof-mark:nth-child(5) { opacity: 1; transition-delay: 490ms; }
+    .js-motion .proof-strip.is-visible .proof-mark:nth-child(6) { opacity: 1; transition-delay: 550ms; }
+    .js-motion .proof-strip.is-visible .proof-mark:nth-child(7) { opacity: 1; transition-delay: 610ms; }
+
+    /* Footer statement reveal */
+    .js-motion .footer-statement .line-inner {
+      transform: translateY(105%);
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-motion .footer-statement.is-visible .line-mask:nth-child(1) .line-inner {
+      transform: translateY(0);
+      transition-delay: 0ms;
+    }
+    .js-motion .footer-statement.is-visible .line-mask:nth-child(2) .line-inner {
+      transform: translateY(0);
+      transition-delay: 90ms;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .js-motion .hero-eyebrow,
+      .js-motion .hero-statement .line-inner,
+      .js-motion .hero-cta-wrap,
+      .js-motion .hero-photo-frame,
+      .js-motion .hero-photo-frame img,
+      .js-motion .spinout-frame,
+      .js-motion .spinout-ui,
+      .js-motion .cap-row::after,
+      .js-motion .method-card,
+      .js-motion .proof-rule-top,
+      .js-motion .proof-rule-bottom,
+      .js-motion .proof-mark,
+      .js-motion .footer-statement .line-inner {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+      .portrait-frame img {
+        transform: none !important;
+      }
+    }
+
+    /* Responsive: Tablet (~1100px) */
+    @media (max-width: 1200px) {
+      .method-layout {
+        grid-template-columns: 1fr 1.15fr;
+      }
+      .proof-inner {
+        gap: 16px;
+      }
+      .proof-word-regular,
+      .proof-word-semi,
+      .proof-word-bold {
+        font-size: 24px;
+        line-height: 28px;
+      }
+    }
+
+    /* Responsive: Mobile (<= 800px) */
+    @media (max-width: 800px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .site-header {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .nav-pill {
+        gap: 14px;
+        padding: 10px 12px;
+        overflow-x: auto;
+        max-width: 100%;
+      }
+
+      .hero {
+        padding-top: 80px;
+        padding-bottom: 100px;
+      }
+
+      .hero-statement {
+        font-size: 53px;
+        line-height: 55px;
+        letter-spacing: -2px;
+      }
+
+      .hero-photo-frame {
+        height: 450px;
+      }
+
+      .offer-section,
+      .spinouts-section,
+      .capabilities-section {
+        padding-bottom: 100px;
+      }
+
+      .offer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .spinouts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spinout-frame {
+        height: 480px;
+      }
+
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .method-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .portrait-frame {
+        height: 600px;
+      }
+
+      .method-cards {
+        gap: 15px;
+      }
+
+      .method-card {
+        padding: 20px;
+      }
+
+      .method-copy {
+        font-size: 13px;
+        line-height: 19px;
+      }
+
+      .proof-strip {
+        padding: 35px 30px;
+      }
+
+      .proof-inner {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 24px 30px;
+      }
+
+      .proof-word-regular,
+      .proof-word-semi,
+      .proof-word-bold {
+        font-size: 27px;
+        line-height: 32px;
+      }
+
+      .field-notes-band {
+        height: 580px;
+        padding: 30px 20px;
+      }
+
+      .field-notes-tag-wrap {
+        top: 30px;
+        left: 20px;
+      }
+
+      .field-notes-list {
+        width: 100%;
+        gap: 32px;
+      }
+
+      .field-note-title {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .offer-deck-section {
+        padding-top: 90px;
+        padding-bottom: 120px;
+        min-height: auto;
+      }
+
+      .offer-deck-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .offer-deck-right {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .offer-deck-num {
+        font-size: 110px;
+        line-height: 110px;
+        letter-spacing: -5px;
+      }
+
+      .offer-deck-copy {
+        padding-top: 0;
+      }
+
+      .footer-photo-frame {
+        height: 480px;
+      }
+
+      .footer-closing {
+        margin-top: 80px;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 20px;
+      }
+
+      .footer-brand-col {
+        grid-column: 1 / -1;
+      }
+
+      .footer-statement {
+        font-size: 53px;
+        line-height: 55px;
+        letter-spacing: -2px;
+      }
+    }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lca-logo" viewBox="0 0 56 24"><path d="M12.0602 23.6462L8.2469 23.6243C5.96298 23.6092 3.70115 23.594 1.50049 23.594C-0.0816012 23.594 -0.615196 21.6589 0.897223 20.9259C2.97552 20.1693 3.32729 19.7238 4.10559 16.9648C5.05552 13.6191 5.94258 10.5306 7.10324 6.01814C7.57056 4.16875 7.455 3.58367 5.98847 2.75313C5.20167 2.07222 5.60271 0.454844 7.00468 0.439713H13.8021C15.2176 0.454844 15.6289 2.35467 14.3934 3.02717C12.4749 3.84427 11.9243 4.32006 11.4366 6.09547C10.1757 10.6517 9.32768 13.7872 8.42533 17.1313C7.57566 20.2685 7.95971 20.8721 10.451 20.8721H10.9098C13.6134 20.8267 16.5499 20.3055 18.6741 16.9043C19.5917 15.4298 21.7533 16.215 21.1432 17.9551C20.6538 19.2766 20.1491 20.6232 19.6138 21.9901C19.1329 23.1771 18.4974 23.6377 17.2908 23.6529C16.3375 23.6546 13.0034 23.6546 12.0602 23.6462Z"></path><path d="M19.1788 11.3319C20.8442 4.87582 26.0782 0.000167847 33.3752 0.000167847C35.3096 0.00357982 37.2276 0.351547 39.0374 1.02742C40.176 1.47463 40.6501 2.13201 40.4734 3.48542C40.3034 4.59674 40.091 5.72991 39.9313 7.09845C39.6866 8.77971 36.9897 9.00332 36.9353 6.90174C36.869 4.11253 35.2852 2.81292 32.6207 2.81292C28.5643 2.81292 25.5004 6.32003 23.9727 11.7555C22.4127 17.2667 23.6583 21.2429 27.8812 21.2429C33.2409 21.2429 36.3456 19.0858 38.3628 15.7452C39.2872 14.2186 40.1828 16.5236 39.6033 18.2318C39.1513 19.5465 36.4391 19.723 35.9038 20.9403C35.4229 22.0365 34.8502 22.5341 33.5128 22.9578C31.8475 23.479 29.8456 24.0002 27.6144 24.0002C20.8374 23.9934 17.2603 18.6487 19.1788 11.3319Z"></path><path d="M33.0409 20.8811C35.1889 20.2523 35.5781 20.0186 36.9494 17.917C40.5792 12.3688 44.0255 6.74502 47.7692 1.01529C48.7888 -0.512979 50.6802 -0.111157 50.828 1.51967C51.4245 6.84926 51.9904 12.2797 52.6769 17.9473C52.9369 20.1329 53.1969 20.4338 54.5462 20.9937C55.8224 21.6662 55.3483 23.5778 53.5368 23.6013C50.9555 23.6316 48.6392 23.6316 46.3995 23.6013C44.588 23.5778 44.4894 21.5065 45.9713 20.9248C48.2093 20.2825 48.607 19.9883 48.4693 18.5441C48.4081 17.9473 48.3249 17.3487 48.2093 16.7821C48.1022 16.2979 47.6145 16.0121 46.7513 16.0121H42.9855C42.0764 16.0121 41.4561 16.3131 41.067 16.8729C40.6825 17.4089 40.3523 17.9811 40.0813 18.5811C39.3489 20.0337 39.2945 20.5986 40.8613 21.061C42.129 21.7335 41.6022 23.5559 39.8604 23.6013C37.5765 23.6619 35.6647 23.6316 33.5864 23.6013C31.78 23.5711 31.6424 21.3871 33.0409 20.8811ZM44.7087 13.3507H46.7479C47.5653 13.3507 47.8796 12.9892 47.7947 12.1738C47.6655 10.9415 47.5585 10.0353 47.4276 8.94579C47.3358 8.13038 46.5881 8.01606 46.1752 8.68184C45.4649 9.83014 44.7919 11.0171 44.1496 12.083C43.6856 12.8379 43.9219 13.3507 44.7087 13.3507Z"></path></symbol></svg>
+
+  <!-- Header -->
+  <header class="site-header" id="home">
+    <a href="#home" class="header-mark" aria-label="Late Checkout Agency Home">
+      <svg width="52" height="22" viewBox="0 0 56 24" aria-hidden="true"><use href="#lca-logo" fill="currentColor"/></svg>
+    </a>
+
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <span style="width:7px;height:7px;border-radius:50%;background:#46CC73;display:inline-block;flex-shrink:0" aria-hidden="true"></span>
+      <a href="#home">Home</a>
+      <a href="#spinouts">Spinouts</a>
+      <a href="#about">About</a>
+      <a href="#field-notes">Field Notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <p class="hero-eyebrow">THE PRODUCT FIRM FOR THE AGENT ERA</p>
+      <h1 class="hero-statement">
+        <span class="line-mask"><span class="line-inner">Ship the bet</span></span>
+        <span class="line-mask"><span class="line-inner">your roadmap</span></span>
+        <span class="line-mask"><span class="line-inner">has no room for.</span></span>
+      </h1>
+      <div class="hero-cta-wrap">
+        <a href="mailto:hello@latecheckout.agency?subject=30-Day%20Product%20Spinout" class="btn-white">Bring us a bet</a>
+      </div>
+      <div class="hero-photo-frame">
+        <img
+          src="../assets/custom/alt-c-nocturnal-column.jpg"
+          data-img="0"
+          alt="Towering fluted emerald and sky-cyan optical glass column standing in nocturnal forest-slate light"
+          width="1536"
+          height="1024"
+        >
+      </div>
+    </section>
+
+    <!-- Offer -->
+    <section class="offer-section container" id="offer">
+      <span class="section-tag">THE 30-DAY PRODUCT SPINOUT</span>
+      <div class="offer-grid">
+        <p class="offer-lead">Zero to live customers, outside your engineering backlog.</p>
+        <div class="offer-body-col">
+          <p class="offer-body">Give us one urgent product bet, North Star product, or community play sitting stuck on your roadmap. Our senior product lead, designers, and AI product engineers ship a live coded v1 in real users' hands with one 30-minute stack alignment and zero engineers pulled off your Q1 roadmap. On Day 30 you own 100% of the production code, designs, and user data, plus we hand over the exact project brain, custom skill files, and SUPS synthetic buyer lab we built to ship it so your own team moves faster from day one.</p>
+          <div class="offer-cta-wrap">
+            <a href="spinout.html" class="btn-white">See the 30-Day Spinout</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spinouts -->
+    <section class="spinouts-section container" id="spinouts">
+      <span class="section-tag">LATEST PRODUCT SPINOUTS</span>
+      <div class="spinouts-grid" data-reveal>
+
+        <!-- Spinout 1 -->
+        <article class="spinout-card">
+          <div class="spinout-frame">
+            <div class="spinout-ui">
+              <div class="ui-card-white">
+                <div>
+                  <div class="ui-search-bar">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7"/>
+                      <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+                    </svg>
+                    <span>Find an app</span>
+                  </div>
+                  <div class="ui-app-list">
+                    <div class="ui-app-row">
+                      <div class="ui-app-left">
+                        <div class="ui-avatar-circle">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="5" width="16" height="15" rx="2"/>
+                            <line x1="8" y1="3" x2="8" y2="7"/>
+                            <line x1="16" y1="3" x2="16" y2="7"/>
+                          </svg>
+                        </div>
+                        <div>
+                          <div class="ui-app-name">Calendar</div>
+                          <div class="ui-app-sub">Agent scheduling protocol</div>
+                        </div>
+                      </div>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 6 15 12 9 18"/>
+                      </svg>
+                    </div>
+                    <div class="ui-app-row">
+                      <div class="ui-app-left">
+                        <div class="ui-avatar-circle">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="10" r="3"/>
+                            <path d="M12 21c4.5-4.5 7-8 7-11a7 7 0 1 0-14 0c0 3 2.5 6.5 7 11z"/>
+                          </svg>
+                        </div>
+                        <div>
+                          <div class="ui-app-name">Maps</div>
+                          <div class="ui-app-sub">Local vendor selection</div>
+                        </div>
+                      </div>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 6 15 12 9 18"/>
+                      </svg>
+                    </div>
+                    <div class="ui-app-row">
+                      <div class="ui-app-left">
+                        <div class="ui-avatar-circle">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="5" y="4" width="14" height="16" rx="2"/>
+                            <line x1="9" y1="9" x2="15" y2="9"/>
+                            <line x1="9" y1="13" x2="13" y2="13"/>
+                          </svg>
+                        </div>
+                        <div>
+                          <div class="ui-app-name">Notes</div>
+                          <div class="ui-app-sub">Preference memory store</div>
+                        </div>
+                      </div>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 6 15 12 9 18"/>
+                      </svg>
+                    </div>
+                    <div class="ui-app-row">
+                      <div class="ui-app-left">
+                        <div class="ui-avatar-circle">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 6h6l2 2h8v10H4z"/>
+                          </svg>
+                        </div>
+                        <div>
+                          <div class="ui-app-name">Files</div>
+                          <div class="ui-app-sub">Verified receipts and briefs</div>
+                        </div>
+                      </div>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 6 15 12 9 18"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="ui-continue-bar">Continue</div>
+              </div>
+            </div>
+          </div>
+          <p class="spinout-kicker">AI PRODUCT</p>
+          <h2 class="spinout-name">The App Inversion</h2>
+          <p class="spinout-copy">How brands get chosen when personal agents do the buying.</p>
+        </article>
+
+        <!-- Spinout 2 -->
+        <article class="spinout-card">
+          <div class="spinout-frame">
+            <div class="spinout-ui">
+              <div class="ui-agent-wrap">
+                <div class="ui-agent-avatar">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+                  </svg>
+                </div>
+                <div class="ui-agent-title">Group Assistant</div>
+                <div class="ui-agent-desc">Coordinating this group with shared context.</div>
+                <div class="ui-agent-btn">Invite to group chat</div>
+                <div class="ui-agent-foot">Active across 14 community threads</div>
+              </div>
+            </div>
+          </div>
+          <p class="spinout-kicker">CUSTOM AGENT</p>
+          <h2 class="spinout-name">Multiplayer Agents</h2>
+          <p class="spinout-copy">Agent swarms inside group chats, built for communities at scale.</p>
+        </article>
+
+        <!-- Spinout 3 -->
+        <article class="spinout-card">
+          <div class="spinout-frame">
+            <div class="spinout-ui">
+              <div class="ui-dashboard">
+                <div class="ui-dash-main">
+                  <div class="ui-dash-header">Wearable / Context Log</div>
+                  <div class="ui-dash-cols">
+                    <span>Signal</span>
+                    <span>Source</span>
+                    <span>Status</span>
+                  </div>
+                  <div class="ui-dash-row">
+                    <span>Focus session</span>
+                    <span class="ui-dash-muted">Pin Audio</span>
+                    <span class="ui-dash-muted">Indexed</span>
+                  </div>
+                  <div class="ui-dash-row">
+                    <span>Standup note</span>
+                    <span class="ui-dash-muted">Desktop</span>
+                    <span class="ui-dash-muted">Synced</span>
+                  </div>
+                  <div class="ui-dash-row">
+                    <span>Deep work</span>
+                    <span class="ui-dash-muted">Watch</span>
+                    <span class="ui-dash-muted">Active</span>
+                  </div>
+                  <div class="ui-dash-row">
+                    <span>Review</span>
+                    <span class="ui-dash-muted">Mobile</span>
+                    <span class="ui-dash-muted">Stored</span>
+                  </div>
+                </div>
+                <div class="ui-dash-side">
+                  <div class="ui-dash-side-title">Context</div>
+                  <div class="ui-dash-side-block">Continuous memory stream linked to 3 devices.</div>
+                  <div class="ui-dash-side-block">Last sync: 12s ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="spinout-kicker">AI PRODUCT</p>
+          <h2 class="spinout-name">Continuous Context</h2>
+          <p class="spinout-copy">Memory that follows you across wearables, screens, and tools.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="capabilities-section container">
+      <span class="section-tag">WHAT WE BUILD</span>
+      <div class="capabilities-grid" data-reveal>
+        <div class="cap-col">
+          <div class="cap-row">AI product strategy &amp; validation</div>
+          <div class="cap-row">Product design &amp; prototyping</div>
+          <div class="cap-row">Full-stack product engineering</div>
+          <div class="cap-row">Landing pages &amp; growth systems</div>
+          <div class="cap-row">Custom agents &amp; automation</div>
+          <div class="cap-row">Community platforms &amp; membership</div>
+        </div>
+        <div class="cap-col">
+          <div class="cap-row">Customer discovery &amp; interviews</div>
+          <div class="cap-row">Brand &amp; visual identity</div>
+          <div class="cap-row">Paid acquisition &amp; funnel optimization</div>
+          <div class="cap-row">Partnership &amp; revenue programs</div>
+          <div class="cap-row">Go-to-market launch sprints</div>
+          <div class="cap-row">Fractional product leadership</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section class="method-section container" id="about">
+      <span class="section-tag">OUR METHOD</span>
+      <div class="method-layout">
+        <div class="portrait-frame" id="portrait-frame">
+          <img
+            src="../assets/custom/dossier-spinout-factory.jpg"
+            data-img="1"
+            id="portrait-img"
+            alt="Open dark-slate presentation case housing four glowing emerald, cyan, and gold optical product modules"
+            width="1024"
+            height="1024"
+          >
+        </div>
+
+        <div class="method-cards" data-reveal>
+          <!-- Card 01 -->
+          <div class="method-card">
+            <div class="method-art art-01">
+              <div class="scoring-pill">SCORING</div>
+              <div class="chip-row">
+                <span class="art-chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 7 12 12 15 14"/>
+                  </svg>
+                  Speed
+                </span>
+                <span class="art-chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="8.5 12.5 11 15 16 9.5"/>
+                  </svg>
+                  Clarity
+                </span>
+                <span class="art-chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 3 5 14 11 14 10 21 19 10 13 10 13 3"/>
+                  </svg>
+                  Impact
+                </span>
+                <span class="art-chip">+3</span>
+              </div>
+            </div>
+            <div class="method-rule"></div>
+            <div class="method-num">[01]</div>
+            <p class="method-copy">Every bet gets scored for speed, clarity, and user impact before we touch a line of code.</p>
+          </div>
+
+          <!-- Card 02 -->
+          <div class="method-card">
+            <div class="method-art art-02">
+              <div class="mini-browser-bar">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <line x1="12" y1="12" x2="16" y2="8"/>
+                </svg>
+                <span>sups.latecheckout.agency</span>
+              </div>
+              <div class="mini-browser-body">
+                <div class="mini-session-card">
+                  <div class="mini-session-title">Synthetic session</div>
+                  <div class="mini-session-sub">Running 20 calibrated buyers</div>
+                </div>
+              </div>
+            </div>
+            <div class="method-rule"></div>
+            <div class="method-num">[02]</div>
+            <p class="method-copy">SUPS runs twenty calibrated synthetic customer sessions in nine minutes, then we verify with real buyers.</p>
+          </div>
+
+          <!-- Card 03 -->
+          <div class="method-card">
+            <div class="method-art">
+              <div class="disc-row">
+                <div class="disc disc-pale"></div>
+                <div class="disc disc-mid"></div>
+                <div class="disc disc-mid"></div>
+                <div class="disc disc-dark">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="12" cy="12" r="1"/>
+                  </svg>
+                </div>
+                <div class="disc disc-dark"></div>
+              </div>
+            </div>
+            <div class="method-rule"></div>
+            <div class="method-num">[03]</div>
+            <p class="method-copy">Daily shipped production code deployed live to a standalone repository your engineers own from Day 1.</p>
+          </div>
+
+          <!-- Card 04 -->
+          <div class="method-card">
+            <div class="method-art">
+              <div class="disc disc-dark">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="method-rule"></div>
+            <div class="method-num">[04]</div>
+            <p class="method-copy">The project brain, skill files, and buyer lab transfer to your team on Day 30.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof Strip -->
+    <section class="proof-strip" aria-label="Client Proof" data-reveal>
+      <div class="proof-rule-top"></div>
+      <div class="proof-inner">
+        <div class="proof-mark"><span class="proof-word-semi">Dropbox</span></div>
+        <div class="proof-mark"><span class="proof-word-semi">Shopify</span></div>
+        <div class="proof-mark"><span class="proof-word-bold">NIKE</span></div>
+        <div class="proof-mark"><span class="proof-word-semi">Slack</span></div>
+        <div class="proof-mark"><span class="proof-word-bold">Paramount</span></div>
+        <div class="proof-mark"><span class="proof-word-regular">Grammarly</span></div>
+        <div class="proof-mark"><span class="proof-word-semi">Gamma</span></div>
+      </div>
+      <div class="proof-rule-bottom"></div>
+    </section>
+
+    <!-- Field Notes Band -->
+    <section class="field-notes-band" id="field-notes">
+      <img
+        src="../assets/custom/note-01-software-factory.jpg"
+        data-img="2"
+        class="field-notes-bg"
+        alt="Isometric emerald glass software factory assembly tracks emerging from a crystalline memory core"
+        width="1536"
+        height="1024"
+      >
+      <div class="field-notes-tag-wrap">
+        <span class="section-tag">FIELD NOTES</span>
+      </div>
+      <div class="field-notes-list">
+        <p class="field-note-title">How to set up a product team's software factory</p>
+        <p class="field-note-title">SUPS: Running 20 calibrated synthetic customer sessions in 9 minutes</p>
+        <p class="field-note-title">The App Inversion: How brands get chosen when personal agents do the buying</p>
+        <p class="field-note-title">Multiplayer agents inside human group chats and continuous context wearables</p>
+      </div>
+    </section>
+
+    <!-- Offer Deck -->
+    <section class="offer-deck-section container" id="offer-deck">
+      <span class="section-tag">READY WHEN YOU ARE</span>
+      <div class="offer-deck-grid">
+        <p class="offer-deck-left">Bring us a bet.</p>
+        <div class="offer-deck-right">
+          <div class="offer-deck-num">30</div>
+          <p class="offer-deck-copy">Days from brief to live product in real users' hands, with the factory that built it handed over to your team.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container" id="contact">
+    <div class="footer-photo-frame">
+      <img
+        src="../assets/custom/hero-flagship-futuristic.jpg"
+        data-img="3"
+        alt="Sweeping fluted emerald glass fins and suspended optical lenses refracting emerald, cyan, and gold light"
+        width="1536"
+        height="1024"
+      >
+    </div>
+
+    <div class="footer-closing">
+      <div class="footer-brand-col">
+        <a href="#home" class="footer-mark" aria-label="Late Checkout Agency">
+          <svg width="52" height="22" viewBox="0 0 56 24" aria-hidden="true"><use href="#lca-logo" fill="currentColor"/></svg>
+        </a>
+        <h2 class="footer-statement" data-reveal>
+          <span class="line-mask"><span class="line-inner">Ship what comes next.</span></span>
+          <span class="line-mask"><span class="line-inner">Bring us a bet.</span></span>
+        </h2>
+        <a href="mailto:hello@latecheckout.agency?subject=30-Day%20Product%20Spinout" class="btn-white">Bring us a bet</a>
+        <a href="mailto:hello@latecheckout.agency?subject=30-Day%20Product%20Spinout" class="footer-email">hello@latecheckout.agency</a>
+      </div>
+
+      <div>
+        <div class="footer-col-head">Spinouts</div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#spinouts">Spinouts</a>
+          <a href="#about">About</a>
+          <a href="#field-notes">Field Notes</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-head">Connect</div>
+        <div class="footer-links">
+          <a href="https://x.com/meetLCA" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.linkedin.com/company/late-checkout/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="spinout.html">30-Day Spinout</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">&copy; 2026 Late Checkout Agency. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+
+        document.documentElement.classList.add("js-motion");
+
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            document.documentElement.classList.add("is-loaded");
+          });
+        });
+
+        var revealTargets = document.querySelectorAll("[data-reveal]");
+        if ("IntersectionObserver" in window && revealTargets.length) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+
+          revealTargets.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          revealTargets.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
+
+        // Signature parallax on the method portrait (0.9x page speed inside fixed frame)
+        var frame = document.getElementById("portrait-frame");
+        var img = document.getElementById("portrait-img");
+        if (frame && img) {
+          var ticking = false;
+          var updateParallax = function () {
+            ticking = false;
+            var rect = frame.getBoundingClientRect();
+            var vh = window.innerHeight || 800;
+            if (rect.bottom < 0 || rect.top > vh) return;
+            var progress = (vh - rect.top) / (vh + rect.height);
+            var offset = (progress - 0.5) * 60;
+            img.style.transform = "translate3d(0, " + offset.toFixed(2) + "px, 0)";
+          };
+
+          window.addEventListener("scroll", function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateParallax);
+            }
+          }, { passive: true });
+
+          updateParallax();
+        }
+      } catch (e) {
+        document.documentElement.classList.remove("js-motion");
+      }
+    })();
+  </script>
+</body>
+</html>

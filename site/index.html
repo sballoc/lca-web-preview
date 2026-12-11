@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Late Checkout Agency | The Product Firm for the Agent Era</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300492C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2346CC73'/%3E%3C/svg%3E">
+  <meta name="description" content="Late Checkout Agency designs, codes, and launches AI products, custom agents, and community experiences. Zero to live customers in 30 days, outside your engineering backlog.">
+  <link rel="stylesheet" href="../assets/lca-tokens.css">
+  <style>
+    :root {
+      --gutter: 48px;
+      --sp-section: 128px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--lca-paper);
+      color: var(--lca-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--lca-paper);
+      color: var(--lca-ink);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .lca-mark {
+      display: block;
+      width: 58px;
+      height: 25px;
+      color: currentColor;
+    }
+
+    /* =========================================
+       HERO: ARTISTIC FUTURISTIC LCA OPTICAL + RISO
+       ========================================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 820px;
+      background-color: var(--lca-night);
+      color: var(--lca-on-dark);
+      overflow: hidden;
+      padding: 24px var(--gutter) 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(70, 204, 115, 0.24);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% center;
+      opacity: 0.94;
+      scale: 1;
+      transition: scale 1100ms var(--ease-out-expo), opacity 900ms ease-out;
+    }
+
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(17, 23, 26, 0.96) 0%, rgba(17, 23, 26, 0.82) 38%, rgba(17, 23, 26, 0.24) 72%, rgba(17, 23, 26, 0.42) 100%),
+        linear-gradient(180deg, rgba(17, 23, 26, 0.55) 0%, rgba(17, 23, 26, 0.05) 35%, rgba(17, 23, 26, 0.72) 100%);
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background-image: url("../assets/textures/riso-grain.png");
+      background-size: 320px 320px;
+      opacity: 0.13;
+      mix-blend-mode: soft-light;
+    }
+
+    /* Signature LCA Vertical Hairline Node-Grid (from official LCA Riso decks) */
+    .hero-node-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    .js-animate .hero-bg img {
+      opacity: 0;
+      scale: 1.04;
+    }
+
+    .js-animate.hero-ready .hero-bg img {
+      opacity: 0.94;
+      scale: 1;
+    }
+
+    /* Navigation */
+    .nav {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 40px;
+      font-size: 14.5px;
+      line-height: 20px;
+      color: var(--lca-on-dark);
+      transition: opacity 350ms ease-out;
+    }
+
+    .js-animate .nav { opacity: 0; }
+    .js-animate.hero-ready .nav { opacity: 1; transition-delay: 320ms; }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      justify-self: start;
+    }
+
+    .nav-center {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      justify-self: end;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      padding: 4px 0;
+      color: rgba(242, 241, 238, 0.88);
+      transition: color 160ms ease;
+    }
+
+    .nav-link:hover { color: #FFFFFF; }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--lca-energy);
+      scale: 0 1;
+      transform-origin: left center;
+      transition: scale 180ms var(--ease-out-expo);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      scale: 1 1;
+    }
+
+    /* Hero Content */
+    .hero-mid {
+      position: relative;
+      z-index: 3;
+      margin: 72px 0 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 760px) 1fr;
+      align-items: end;
+      gap: 48px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(0, 73, 44, 0.52);
+      border: 1px solid rgba(70, 204, 115, 0.36);
+      color: #E7F7EC;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--lca-energy);
+      box-shadow: 0 0 10px rgba(70, 204, 115, 0.75);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(54px, 6.8vw, 98px);
+      line-height: 0.96;
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      color: #F6F5F2;
+    }
+
+    .hero-title .lca-em {
+      color: var(--lca-energy);
+      font-weight: 400;
+      padding-right: 4px;
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 10px;
+      margin-bottom: -10px;
+    }
+
+    .hero-line {
+      display: block;
+      translate: 0 0;
+      transition: translate 720ms var(--ease-out-expo);
+    }
+
+    .js-animate .hero-line { translate: 0 108%; }
+    .js-animate.hero-ready .hero-line-1 { translate: 0 0; transition-delay: 110ms; }
+    .js-animate.hero-ready .hero-line-2 { translate: 0 0; transition-delay: 190ms; }
+    .js-animate.hero-ready .hero-line-3 { translate: 0 0; transition-delay: 270ms; }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 18px;
+      line-height: 27px;
+      color: #CED7DA;
+      max-width: 560px;
+      transition: opacity 400ms ease-out;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      transition: opacity 400ms ease-out;
+    }
+
+    /* Right-hand subtle optical telemetry card on desktop */
+    .hero-telemetry {
+      justify-self: end;
+      width: 304px;
+      background-color: rgba(17, 25, 28, 0.72);
+      border: 1px solid rgba(139, 215, 241, 0.24);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 450ms ease-out;
+    }
+
+    .ht-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--lca-sky);
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(242, 241, 238, 0.12);
+    }
+
+    .ht-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 18px;
+      color: #CFD8DB;
+    }
+
+    .ht-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--lca-energy);
+      white-space: nowrap;
+    }
+
+    .js-animate .hero-sub,
+    .js-animate .hero-actions,
+    .js-animate .hero-telemetry { opacity: 0; }
+
+    .js-animate.hero-ready .hero-sub,
+    .js-animate.hero-ready .hero-actions,
+    .js-animate.hero-ready .hero-telemetry {
+      opacity: 1;
+      transition-delay: 420ms;
+    }
+
+    /* Buttons / Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--lca-energy);
+      color: var(--lca-energy-ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 16px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--lca-energy);
+      transition: translate 140ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+      cursor: pointer;
+    }
+
+    .pill:hover {
+      background-color: var(--lca-energy-bright);
+      border-color: var(--lca-energy-bright);
+      translate: 0 -1px;
+    }
+
+    .pill-sm {
+      font-size: 13px;
+      padding: 9px 16px;
+    }
+
+    .pill-forest {
+      background-color: var(--lca-forest);
+      border-color: var(--lca-forest);
+      color: #F4F3EF;
+    }
+
+    .pill-forest:hover {
+      background-color: var(--lca-black);
+      border-color: var(--lca-black);
+      color: #FFFFFF;
+    }
+
+    .pill-secondary {
+      background-color: transparent;
+      border: 1px solid var(--lca-line-strong);
+      color: var(--lca-ink);
+      font-weight: 400;
+    }
+
+    .pill-secondary:hover {
+      background-color: var(--lca-black);
+      border-color: var(--lca-black);
+      color: #F4F3EF;
+    }
+
+    .pill-ghost-light {
+      background-color: rgba(242, 241, 238, 0.06);
+      border: 1px solid rgba(242, 241, 238, 0.28);
+      color: #F4F3EF;
+      font-weight: 400;
+    }
+
+    .pill-ghost-light:hover {
+      background-color: rgba(70, 204, 115, 0.14);
+      border-color: var(--lca-energy);
+      color: #FFFFFF;
+    }
+
+    .pill .arrow-icon {
+      width: 13px;
+      height: 13px;
+      transition: translate 160ms var(--ease-out-expo);
+    }
+
+    .pill:hover .arrow-icon,
+    .pill:focus-visible .arrow-icon {
+      translate: 2px -2px;
+    }
+
+    /* Partner Counterpart Bar */
+    .partner-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+      padding-top: 24px;
+      border-top: 1px solid rgba(242, 241, 238, 0.16);
+      transition: opacity 380ms ease-out;
+    }
+
+    .js-animate .partner-row { opacity: 0; }
+    .js-animate.hero-ready .partner-row { opacity: 1; transition-delay: 540ms; }
+
+    .partner-label {
+      color: var(--lca-on-dark-muted);
+      flex-shrink: 0;
+    }
+
+    .partner-marks {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .partner-wordmark {
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: rgba(244, 243, 239, 0.9);
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       SHARED PAPER SECTIONS & ATOMS
+       ========================================= */
+    .paper-section {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    .hairline {
+      width: 100%;
+      height: 1px;
+      background-color: var(--lca-line);
+      transform-origin: left center;
+    }
+
+    .index-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--lca-paper-inset);
+      color: var(--lca-forest);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .index-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--lca-energy);
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .tag-stone {
+      background-color: var(--lca-paper-inset);
+      color: var(--lca-ink-2);
+    }
+
+    .tag-forest {
+      background-color: var(--lca-forest);
+      color: #F4F3EF;
+    }
+
+    .tag-energy {
+      background-color: var(--lca-energy);
+      color: var(--lca-energy-ink);
+      font-weight: 600;
+    }
+
+    .section-head-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .section-heading {
+      font-family: var(--font-sans);
+      font-size: clamp(36px, 3.8vw, 54px);
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      color: var(--lca-black);
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--lca-muted);
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       INTRO THESIS + 3-METRIC DIAGNOSTIC STRIP
+       ========================================= */
+    .intro {
+      padding-top: 80px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .intro-lead {
+      font-size: clamp(26px, 2.5vw, 36px);
+      line-height: 1.16;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      color: var(--lca-black);
+    }
+
+    .intro-body {
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 1.55vw, 23px);
+      line-height: 1.42;
+      color: var(--lca-ink-2);
+    }
+
+    .diagnostic-ledger {
+      background-color: var(--lca-surface);
+      border: 1px solid var(--lca-line);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .diag-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--lca-line);
+    }
+
+    .diag-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .diag-stat {
+      font-family: var(--font-sans);
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--lca-forest);
+    }
+
+    .diag-copy {
+      font-size: 14.5px;
+      line-height: 21px;
+      color: var(--lca-ink-2);
+    }
+
+    .diag-copy strong {
+      color: var(--lca-ink);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       001 / WHAT WE BUILD (4 STUDIO PILLARS + SCHEMATICS)
+       ========================================= */
+    .cap-section {
+      padding-top: 96px;
+    }
+
+    .cap-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cap-col {
+      background-color: var(--lca-surface);
+      border: 1px solid var(--lca-line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 180ms ease, translate 180ms var(--ease-out-expo);
+    }
+
+    .cap-col:hover {
+      border-color: var(--lca-forest);
+      translate: 0 -2px;
+    }
+
+    .cap-schematic {
+      width: 100%;
+      height: 84px;
+      border-radius: var(--radius-sm);
+      background-color: #131C20;
+      border: 1px solid rgba(0, 73, 44, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .cap-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      color: var(--lca-forest);
+      font-weight: 600;
+    }
+
+    .cap-title {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--lca-black);
+    }
+
+    .cap-desc {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 22px;
+      color: var(--lca-ink-2);
+    }
+
+    .cap-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--lca-line);
+      color: var(--lca-muted);
+    }
+
+    /* =========================================
+       002 / THE 30-DAY SPINOUT COMMAND MODULE
+       ========================================= */
+    .offer {
+      padding-top: var(--sp-section);
+    }
+
+    .offer-head-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .offer-display {
+      font-size: clamp(52px, 6.2vw, 90px);
+      line-height: 0.96;
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      color: var(--lca-black);
+    }
+
+    .offer-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      line-height: 34px;
+      font-weight: 400;
+      color: var(--lca-black);
+    }
+
+    .offer-sub {
+      margin-top: 14px;
+      font-size: 16.5px;
+      line-height: 25px;
+      color: var(--lca-ink-2);
+    }
+
+    .offer-layout {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .offer-portrait-frame {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+      background-color: var(--lca-night);
+      border: 1px solid var(--lca-black);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .offer-portrait-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.94;
+    }
+
+    .offer-portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 23, 26, 0.55) 0%, rgba(17, 23, 26, 0.08) 42%, rgba(17, 23, 26, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .dossier-top-hud {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(17, 23, 26, 0.78);
+      border: 1px solid rgba(242, 241, 238, 0.16);
+      color: #E7F7EC;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .offer-badge-overlay {
+      position: relative;
+      z-index: 2;
+      background-color: rgba(17, 23, 26, 0.90);
+      border: 1px solid rgba(70, 204, 115, 0.34);
+      border-radius: var(--radius-md);
+      color: var(--lca-on-dark);
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .offer-badge-kicker {
+      color: var(--lca-energy);
+      font-weight: 600;
+    }
+
+    .offer-badge-copy {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 20.5px;
+      color: #D4DDE0;
+    }
+
+    .offer-phases {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .phase-card {
+      background-color: var(--lca-surface);
+      border: 1px solid var(--lca-line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 180ms ease;
+    }
+
+    .phase-card:hover {
+      border-color: var(--lca-forest);
+    }
+
+    .phase-card.is-checkpoint {
+      border: 2px solid var(--lca-forest);
+      background: linear-gradient(180deg, #F1F7F3 0%, #F9F9F7 48%);
+    }
+
+    .phase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .phase-days {
+      color: var(--lca-forest);
+      font-weight: 600;
+    }
+
+    .phase-heading {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 29px;
+      font-weight: 400;
+      color: var(--lca-black);
+    }
+
+    .phase-desc {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 22px;
+      color: var(--lca-ink-2);
+    }
+
+    .phase-out {
+      padding-top: 14px;
+      border-top: 1px solid var(--lca-line);
+      color: var(--lca-ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phase-out::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--lca-energy);
+      flex-shrink: 0;
+    }
+
+    .offer-footer-bar {
+      position: relative;
+      margin-top: 20px;
+      background:
+        radial-gradient(680px 240px at 85% 50%, rgba(0, 73, 44, 0.72), transparent 72%),
+        linear-gradient(90deg, #121A1E 0%, #152320 100%);
+      color: var(--lca-on-dark);
+      border: 1px solid rgba(70, 204, 115, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .offer-footer-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("../assets/textures/riso-grain.png");
+      background-size: 320px 320px;
+      opacity: 0.11;
+      mix-blend-mode: soft-light;
+    }
+
+    .offer-footer-bar > * { position: relative; z-index: 1; }
+
+    .offer-footer-text { max-width: 700px; }
+    .offer-footer-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 28px;
+      color: #F6F5F2;
+    }
+    .offer-footer-sub {
+      margin-top: 6px;
+      font-size: 14.5px;
+      line-height: 22px;
+      color: #C9D5D8;
+    }
+
+    .offer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =========================================
+       003 / SELECTED WORK (CUSTOM ARTWORK + CODED UI OVERLAYS)
+       ========================================= */
+    .work {
+      padding-top: var(--sp-section);
+    }
+
+    .work-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .work-card {
+      background-color: var(--lca-surface);
+      border: 1px solid var(--lca-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease, translate 200ms var(--ease-out-expo);
+    }
+
+    .work-card:hover {
+      border-color: var(--lca-forest);
+      translate: 0 -3px;
+    }
+
+    .work-panel {
+      width: 100%;
+      height: 360px;
+      background-color: var(--lca-night);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .work-panel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scale: 1;
+      transition: scale 420ms var(--ease-out-expo);
+    }
+
+    .work-card:hover .work-panel img {
+      scale: 1.04;
+    }
+
+    .work-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 23, 26, 0.42) 0%, rgba(17, 23, 26, 0.06) 40%, rgba(17, 23, 26, 0.86) 100%);
+      pointer-events: none;
+    }
+
+    /* Custom Coded Product Micro-UI Overlays on Case Cards */
+    .case-hud-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .case-pill-dark {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(17, 23, 26, 0.78);
+      border: 1px solid rgba(242, 241, 238, 0.2);
+      color: #F4F3EF;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .case-mini-ui {
+      position: relative;
+      z-index: 2;
+      background-color: rgba(17, 24, 28, 0.88);
+      border: 1px solid rgba(242, 241, 238, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #F4F3EF;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--lca-sky);
+    }
+
+    .cm-status {
+      color: var(--lca-energy);
+    }
+
+    .cm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      color: #DAE2E5;
+      padding-top: 6px;
+      border-top: 1px solid rgba(242, 241, 238, 0.1);
+    }
+
+    .cm-chip {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: rgba(70, 204, 115, 0.18);
+      color: var(--lca-energy);
+      white-space: nowrap;
+    }
+
+    .work-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .work-title {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--lca-black);
+    }
+
+    .work-role {
+      padding-top: 12px;
+      border-top: 1px solid var(--lca-line);
+      color: var(--lca-muted);
+    }
+
+    /* Additional Counterparts Ledger */
+    .counterparts-table-wrap {
+      margin-top: 32px;
+      background-color: var(--lca-surface);
+      border: 1px solid var(--lca-line);
+      border-radius: var(--radius-md);
+      padding: 4px 28px;
+    }
+
+    .counterpart-row {
+      display: grid;
+      grid-template-columns: 220px 180px 1fr;
+      gap: 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--lca-line);
+      align-items: baseline;
+      font-size: 15px;
+      line-height: 22px;
+    }
+
+    .counterpart-row:last-child { border-bottom: 0; }
+    .cp-role { color: var(--lca-forest); font-weight: 600; }
+    .cp-company { font-weight: 600; color: var(--lca-black); font-size: 16px; }
+    .cp-desc { color: var(--lca-ink-2); }
+
+    /* =========================================
+       004 / FIELD NOTES & LABS
+       ========================================= */
+    .notes {
+      padding-top: var(--sp-section);
+    }
+
+    .notes-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-cell {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--lca-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--lca-surface);
+      transition: border-color 180ms ease, translate 200ms var(--ease-out-expo);
+    }
+
+    .note-cell:hover {
+      border-color: var(--lca-forest);
+      translate: 0 -3px;
+    }
+
+    .note-img-frame {
+      position: relative;
+      width: 100%;
+      height: 232px;
+      background-color: var(--lca-night);
+      overflow: hidden;
+    }
+
+    .note-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scale: 1;
+      transition: scale 380ms var(--ease-out-expo);
+    }
+
+    .note-cell:hover .note-img-frame img {
+      scale: 1.04;
+    }
+
+    .note-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background-color: rgba(17, 23, 26, 0.82);
+      border: 1px solid rgba(70, 204, 115, 0.36);
+      color: var(--lca-energy);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .note-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .note-meta { color: var(--lca-forest); font-weight: 600; }
+
+    .note-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--lca-black);
+    }
+
+    .note-summary {
+      font-size: 14.5px;
+      line-height: 21.5px;
+      color: var(--lca-ink-2);
+    }
+
+    /* =========================================
+       005 / OPERATING PRINCIPLES
+       ========================================= */
+    .principles {
+      padding-top: var(--sp-section);
+      padding-bottom: 112px;
+    }
+
+    .principles-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .principle-row {
+      background-color: var(--lca-surface);
+      border: 1px solid var(--lca-line);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .principle-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--lca-forest);
+      font-weight: 600;
+    }
+
+    .principle-num::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background-color: var(--lca-energy);
+    }
+
+    .principle-text {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--lca-ink-2);
+    }
+
+    .principle-text strong {
+      color: var(--lca-black);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================
+       FOOTER: NOCTURNAL LCA FOREST & SLATE RISO
+       ========================================= */
+    .footer {
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(960px 440px at 18% 10%, rgba(0, 73, 44, 0.72), transparent 68%),
+        radial-gradient(720px 380px at 90% 85%, rgba(20, 54, 82, 0.45), transparent 68%),
+        linear-gradient(180deg, #0D1B16 0%, #11171A 100%);
+      color: var(--lca-on-dark);
+      padding: 96px var(--gutter) 48px;
+      overflow: hidden;
+      border-top: 1px solid rgba(70, 204, 115, 0.26);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("../assets/textures/riso-grain.png");
+      background-size: 320px 320px;
+      opacity: 0.12;
+      mix-blend-mode: soft-light;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1560px;
+      margin: 0 auto;
+    }
+
+    .footer-cta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: end;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--lca-line-dark);
+    }
+
+    .footer-headline {
+      font-size: clamp(40px, 4.8vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 400;
+      color: #F6F5F2;
+    }
+
+    .footer-cta-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .footer-lead {
+      font-size: 17px;
+      line-height: 26px;
+      color: #C9D5D8;
+      max-width: 480px;
+    }
+
+    .footer-legal {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--lca-on-dark-muted);
+    }
+
+    .footer-links-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links-inline a:hover {
+      color: var(--lca-energy);
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 1180px) {
+      :root {
+        --gutter: 32px;
+        --sp-section: 96px;
+      }
+      .hero-mid {
+        grid-template-columns: 1fr;
+      }
+      .hero-telemetry {
+        justify-self: start;
+        width: 100%;
+        max-width: 440px;
+      }
+      .intro-grid,
+      .offer-head-grid,
+      .offer-layout,
+      .footer-cta-grid {
+        grid-template-columns: 1fr;
+      }
+      .offer-portrait-frame {
+        min-height: 400px;
+      }
+      .work-grid,
+      .notes-grid,
+      .cap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --gutter: 20px;
+        --sp-section: 76px;
+      }
+      .hero {
+        min-height: 680px;
+        padding-top: 20px;
+      }
+      .nav {
+        grid-template-columns: auto 1fr;
+        gap: 16px;
+      }
+      .nav-left { display: none; }
+      .nav-center { justify-self: start; }
+      .nav-right { gap: 14px; font-size: 13px; }
+      .hero-mid { margin: 48px 0 36px; gap: 28px; }
+      .partner-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .partner-marks {
+        justify-content: flex-start;
+        gap: 14px 22px;
+      }
+      .section-head-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .section-meta {
+        white-space: normal;
+      }
+      .offer-phases,
+      .work-grid,
+      .notes-grid,
+      .cap-grid,
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+      .counterpart-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 120ms !important;
+        transition-delay: 0ms !important;
+      }
+      .js-animate .hero-bg img,
+      .js-animate .nav,
+      .js-animate .hero-line,
+      .js-animate .hero-sub,
+      .js-animate .hero-actions,
+      .js-animate .hero-telemetry,
+      .js-animate .partner-row {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lca-logo" viewBox="0 0 1500 651">
+      <path d="M327.336 641.383L223.835 640.79C161.845 640.379 100.455 639.969 40.7259 639.969C-2.2148 639.969 -16.6975 587.479 24.3522 567.595C80.7608 547.073 90.3084 534.988 111.433 460.152C137.216 369.399 161.292 285.624 192.794 163.223C205.478 113.058 202.342 97.1878 162.537 74.6593C141.182 56.1896 152.067 12.3184 190.119 11.908H374.612C413.032 12.3184 424.194 63.8511 390.663 82.0928C338.59 104.256 323.646 117.162 310.408 165.32C276.185 288.908 253.169 373.96 228.678 464.666C205.616 549.764 216.04 566.136 283.657 566.136H296.11C369.492 564.904 449.193 550.767 506.847 458.51C531.754 418.515 590.422 439.812 573.864 487.013C560.581 522.857 546.882 559.386 532.353 596.463C519.3 628.659 502.05 641.155 469.303 641.565C443.428 641.611 352.934 641.611 327.336 641.383Z"></path>
+      <path d="M520.528 307.372C565.729 132.252 707.788 0 905.841 0C958.345 0.0925497 1010.4 9.53117 1059.52 27.8642C1090.43 39.9949 1103.29 57.8261 1098.5 94.5375C1093.89 124.682 1088.12 155.419 1083.78 192.541C1077.14 238.145 1003.95 244.211 1002.47 187.205C1000.67 111.548 957.684 76.2958 885.363 76.2958C775.267 76.2958 692.106 171.426 650.642 318.865C608.301 468.355 642.109 576.209 756.725 576.209C902.198 576.209 986.465 517.699 1041.21 427.083C1066.3 385.675 1090.61 448.198 1074.88 494.532C1062.61 530.195 989.002 534.983 974.473 568C961.42 597.734 945.876 611.233 909.577 622.725C864.377 636.863 810.043 651 749.484 651C565.544 650.818 468.455 505.842 520.528 307.372Z"></path>
+      <path d="M896.78 566.396C955.08 549.34 965.642 543.001 1002.86 485.996C1101.38 335.502 1194.92 182.956 1296.53 27.5368C1324.2 -13.9174 1375.54 -3.01804 1379.55 41.218C1395.74 185.783 1411.1 333.085 1429.73 486.817C1436.79 546.102 1443.85 554.265 1480.47 569.451C1515.11 587.693 1502.24 639.545 1453.07 640.184C1383.01 641.004 1320.15 641.004 1259.35 640.184C1210.19 639.545 1207.51 583.361 1247.73 567.582C1308.48 550.161 1319.27 542.18 1315.53 503.006C1313.87 486.817 1311.61 470.582 1308.48 455.213C1305.57 442.079 1292.33 434.326 1268.9 434.326H1166.69C1142.02 434.326 1125.18 442.489 1114.62 457.676C1104.19 472.214 1095.22 487.733 1087.87 504.009C1067.99 543.411 1066.51 558.735 1109.04 571.276C1143.45 589.517 1129.15 638.952 1081.87 640.184C1019.88 641.825 967.995 641.004 911.586 640.184C862.557 639.363 858.821 580.123 896.78 566.396ZM1213.46 362.135H1268.81C1291 362.135 1299.53 352.33 1297.22 330.212C1293.72 296.784 1290.81 272.203 1287.26 242.652C1284.77 220.534 1264.47 217.433 1253.27 235.492C1233.99 266.64 1215.72 298.836 1198.29 327.749C1185.7 348.226 1192.11 362.135 1213.46 362.135Z"></path>
+    </symbol>
+  </svg>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="../assets/custom/hero-flagship-futuristic.jpg" alt="Fluted emerald glass sculpture and suspended optical lenses refracting emerald, cyan, and gold light waves on nocturnal slate">
+    </div>
+
+    <svg class="hero-node-grid" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="rgba(242,241,238,0.12)" stroke-width="1">
+        <line x1="240" y1="0" x2="240" y2="820"/><line x1="520" y1="0" x2="520" y2="820"/>
+        <line x1="800" y1="0" x2="800" y2="820"/><line x1="1080" y1="0" x2="1080" y2="820"/>
+        <line x1="1320" y1="0" x2="1320" y2="820"/>
+      </g>
+      <g fill="#46CC73">
+        <circle cx="240" cy="148" r="2.5"/><circle cx="520" cy="612" r="2.5"/>
+        <circle cx="800" cy="220" r="3"/><circle cx="1080" cy="496" r="2.5"/>
+        <circle cx="1320" cy="184" r="2.5"/>
+      </g>
+    </svg>
+
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-left">
+        <a class="nav-link" href="#offer">30-Day Spinout</a>
+        <a class="nav-link" href="#projects">Selected Work</a>
+        <a class="nav-link" href="#writing">Field Notes</a>
+      </div>
+
+      <div class="nav-center">
+        <a href="#top" aria-label="Late Checkout Agency">
+          <svg class="lca-mark" viewBox="0 0 1500 651"><use href="#lca-logo" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-link" href="spinout.html#terms">Executive Terms</a>
+        <a class="pill pill-sm" href="mailto:hello@latecheckout.agency?subject=30-Day%20Product%20Spinout">
+          <span>Bring us a bet</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="8 7 17 7 17 16"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <div class="hero-mid" id="top">
+      <div>
+        <div class="hero-kicker mono">
+          <span class="hero-kicker-dot" aria-hidden="true"></span>
+          <span>The product firm for the agent era</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-line-mask"><span class="hero-line hero-line-1">Ship the bet</span></span>
+          <span class="hero-line-mask"><span class="hero-line hero-line-2">your roadmap</span></span>
+          <span class="hero-line-mask"><span class="hero-line hero-line-3">has <span class="lca-em">no room</span> for.</span></span>
+        </h1>
+        <p class="hero-sub">Late Checkout is an AI-native product studio. We design, code, and launch new AI products, custom agents, and community experiences, and leave your team with the AI machinery we built to ship them.</p>
+        <div class="hero-actions">
+          <a class="pill" href="spinout.html">
+            <span>See the 30-Day Spinout</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="8 7 17 7 17 16"/>
+            </svg>
+          </a>
+          <a class="pill pill-ghost-light" href="#work">
+            <span>See selected work</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="8 7 17 7 17 16"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-telemetry" aria-label="Spinout Specification">
+        <div class="ht-head mono">
+          <span>FRONT-DOOR CADENCE</span>
+          <span style="color:var(--lca-energy)">30 DAYS</span>
+        </div>
+        <div class="ht-row">
+          <span>Core engineers pulled off Q1</span>
+          <span class="ht-val">ZERO</span>
+        </div>
+        <div class="ht-row">
+          <span>SUPS + live buyer proof gate</span>
+          <span class="ht-val">DAY 05</span>
+        </div>
+        <div class="ht-row">
+          <span>Code, brain &amp; skills owned by you</span>
+          <span class="ht-val">100%</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="partner-row" aria-label="Selected Counterparts">
+      <span class="partner-label mono">Selected counterparts</span>
+      <div class="partner-marks">
+        <span class="partner-wordmark">Dropbox</span>
+        <span class="partner-wordmark">Shopify</span>
+        <span class="partner-wordmark">Nike</span>
+        <span class="partner-wordmark">Slack</span>
+        <span class="partner-wordmark">Grammarly</span>
+        <span class="partner-wordmark">Paramount</span>
+        <span class="partner-wordmark">Gamma</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INTRO + DIAGNOSTIC LEDGER -->
+    <section class="paper-section intro">
+      <div class="intro-grid">
+        <div>
+          <p class="intro-lead">Prototyping got five times faster this year. Getting the right product into customers&rsquo; hands is still where companies stall.</p>
+          <p class="intro-body">Anyone on your team can prompt a demo over the weekend now. Turning a high-stakes bet into software people pay for and return to takes harder things: sharp product taste, customer proof before you overbuild, and senior builders free from defending yesterday&rsquo;s roadmap. Late Checkout puts a dedicated AI-native strike pod next to leadership to prove the wedge, ship the live product, and transfer the factory we built to run it.</p>
+        </div>
+
+        <aside class="diagnostic-ledger" aria-label="Why Product Bets Stall">
+          <div class="diag-row">
+            <span class="diag-stat">14+</span>
+            <p class="diag-copy"><strong>Internal Slack demos</strong> built on weekends that stall the moment they touch core-roadmap sprint politics.</p>
+          </div>
+          <div class="diag-row">
+            <span class="diag-stat">9 min</span>
+            <p class="diag-copy"><strong>20-persona SUPS buyer run</strong> we use in Week 1 to kill weak angles before live customer verification.</p>
+          </div>
+          <div class="diag-row">
+            <span class="diag-stat">Day 30</span>
+            <p class="diag-copy"><strong>Live v1 + AI factory handover</strong> including production code, project brain, custom skills, and buyer lab.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 001 / WHAT WE BUILD -->
+    <section class="paper-section cap-section" id="capabilities">
+      <span class="index-tag">001 / WHAT WE BUILD</span>
+      <div class="section-head-row">
+        <h2 class="section-heading">One AI-native studio across <span class="lca-em">four</span> product problems</h2>
+        <span class="section-meta">PRODUCTS &middot; AGENTS &middot; SYSTEMS</span>
+      </div>
+
+      <div class="cap-grid">
+        <article class="cap-col">
+          <div>
+            <div class="cap-schematic" aria-hidden="true">
+              <svg width="220" height="56" viewBox="0 0 220 56" fill="none">
+                <rect x="8" y="14" width="54" height="28" rx="5" stroke="#8BD7F1" stroke-opacity="0.45"/>
+                <path d="M62 28H102" stroke="#46CC73" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <rect x="102" y="8" width="110" height="40" rx="7" fill="#00492C" fill-opacity="0.55" stroke="#46CC73" stroke-width="1.4"/>
+                <circle cx="120" cy="28" r="5" fill="#46CC73"/>
+                <rect x="134" y="23" width="60" height="4" rx="2" fill="#F2F1EE" fill-opacity="0.9"/>
+                <rect x="134" y="31" width="40" height="3" rx="1.5" fill="#8BD7F1" fill-opacity="0.7"/>
+              </svg>
+            </div>
+            <div style="margin-top:16px;">
+              <span class="cap-num">01 / AI PRODUCTS</span>
+              <h3 class="cap-title">Standalone new bets &amp; North Star shifts</h3>
+              <p class="cap-desc">New revenue wedges spun up outside your legacy stack, or ground-up reimaginings of how your core product works in the agent era.</p>
+            </div>
+          </div>
+          <p class="cap-foot mono">NEW SKU &middot; SPINOUT APP &middot; NORTH STAR V1</p>
+        </article>
+
+        <article class="cap-col">
+          <div>
+            <div class="cap-schematic" aria-hidden="true">
+              <svg width="220" height="56" viewBox="0 0 220 56" fill="none">
+                <circle cx="44" cy="36" r="11" fill="#D49F62" fill-opacity="0.22" stroke="#D49F62" stroke-width="1.4"/>
+                <circle cx="176" cy="36" r="11" fill="#D49F62" fill-opacity="0.22" stroke="#D49F62" stroke-width="1.4"/>
+                <polygon points="110,8 124,22 110,36 96,22" fill="#00492C" stroke="#46CC73" stroke-width="1.5"/>
+                <path d="M55 34L97 23M165 34L123 23M56 38C86 46 134 46 164 38" stroke="#8BD7F1" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div style="margin-top:16px;">
+              <span class="cap-num">02 / CUSTOM AGENTS</span>
+              <h3 class="cap-title">Workflow &amp; multiplayer agents</h3>
+              <p class="cap-desc">Domain agents that act inside real customer tasks, transactions, and group chats instead of sitting ignored in a blank chat sidebar.</p>
+            </div>
+          </div>
+          <p class="cap-foot mono">TASK BROKER &middot; GROUP-CHAT COUNSEL</p>
+        </article>
+
+        <article class="cap-col">
+          <div>
+            <div class="cap-schematic" aria-hidden="true">
+              <svg width="220" height="56" viewBox="0 0 220 56" fill="none">
+                <ellipse cx="110" cy="28" rx="76" ry="20" stroke="#46CC73" stroke-opacity="0.35" stroke-width="1.2"/>
+                <ellipse cx="110" cy="28" rx="44" ry="12" stroke="#8BD7F1" stroke-opacity="0.55" stroke-width="1.2"/>
+                <circle cx="110" cy="28" r="6" fill="#D49F62"/>
+                <circle cx="42" cy="20" r="4" fill="#46CC73"/><circle cx="178" cy="35" r="4" fill="#46CC73"/>
+                <circle cx="72" cy="38" r="3.5" fill="#8BD7F1"/><circle cx="148" cy="18" r="3.5" fill="#8BD7F1"/>
+              </svg>
+            </div>
+            <div style="margin-top:16px;">
+              <span class="cap-num">03 / COMMUNITY</span>
+              <h3 class="cap-title">Owned network &amp; audience loops</h3>
+              <p class="cap-desc">Products that turn an existing customer base, creator roster, or content audience into a place members come back to every week.</p>
+            </div>
+          </div>
+          <p class="cap-foot mono">MEMBER IDENTITY &middot; WEEKLY RITUALS</p>
+        </article>
+
+        <article class="cap-col">
+          <div>
+            <div class="cap-schematic" aria-hidden="true">
+              <svg width="220" height="56" viewBox="0 0 220 56" fill="none">
+                <rect x="16" y="12" width="42" height="32" rx="4" fill="#00492C" stroke="#46CC73" stroke-width="1.3"/>
+                <rect x="68" y="12" width="42" height="32" rx="4" fill="#18262C" stroke="#8BD7F1" stroke-width="1.2"/>
+                <rect x="120" y="12" width="42" height="32" rx="4" fill="#18262C" stroke="#D49F62" stroke-width="1.2"/>
+                <rect x="172" y="12" width="32" height="32" rx="4" stroke="#F2F1EE" stroke-opacity="0.35"/>
+                <path d="M58 28H68M110 28H120M162 28H172" stroke="#46CC73" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <div style="margin-top:16px;">
+              <span class="cap-num">04 / DEPLOYED PODS</span>
+              <h3 class="cap-title">Embedded pods &amp; product factories</h3>
+              <p class="cap-desc">Senior pods shipping production code quarter by quarter while wiring your repo with a project brain, custom skills, and SUPS buyer lab.</p>
+            </div>
+          </div>
+          <p class="cap-foot mono">QUARTERLY POD &middot; CO-SHIPPED HARNESS</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 002 / THE FRONT-DOOR OFFER -->
+    <section class="paper-section offer" id="offer">
+      <span class="index-tag">002 / START HERE</span>
+      <div class="offer-head-grid">
+        <h2 class="offer-display">The 30-Day<br><span class="lca-em">Product</span> Spinout</h2>
+        <div>
+          <h3 class="offer-title">Zero to live customers in 30 days, without pulling engineers off your Q1 roadmap.</h3>
+          <p class="offer-sub">Give us one urgent AI product, North Star bet, custom agent, or community play sitting stuck on your whiteboard. We align stack standards with your technical lead in 30 minutes, ship a live coded v1 into real users&rsquo; hands in 30 days, and hand over both the product and the AI factory we built to ship it.</p>
+        </div>
+      </div>
+
+      <div class="offer-layout">
+        <div class="offer-portrait-frame">
+          <img src="../assets/custom/dossier-spinout-factory.jpg" alt="Precision dark-slate presentation case housing four glowing optical modules: emerald core, sky-cyan memory cube, gold tuning forks, and twenty emerald SUPS beads">
+          <div class="dossier-top-hud mono">
+            <span>4-ASSET DAY-30 HANDOVER KIT</span>
+            <span style="color:var(--lca-energy)">100% CLIENT IP</span>
+          </div>
+          <div class="offer-badge-overlay">
+            <p class="offer-badge-kicker mono">Single-executive decision</p>
+            <p class="offer-badge-copy">One sponsor and one hour a week to review shipped software. One 30-minute stack alignment with your tech lead in Week 1 so your engineers respect and adopt the repo on Day 30. Fixed fee agreed up front.</p>
+          </div>
+        </div>
+
+        <div class="offer-phases">
+          <article class="phase-card is-checkpoint">
+            <div>
+              <div class="phase-top">
+                <span class="phase-days mono">Days 01 to 05</span>
+                <span class="tag tag-energy">Friday Checkpoint</span>
+              </div>
+              <h4 class="phase-heading">Frame &amp; SUPS Buyer Triage</h4>
+              <p class="phase-desc">We build working directions and run them across 20 calibrated synthetic customer personas in SUPS plus live target users. On Friday you review the build and buyer reactions before committing Days 6 to 30.</p>
+            </div>
+            <p class="phase-out mono">Output: Working build + buyer signal</p>
+          </article>
+
+          <article class="phase-card">
+            <div>
+              <div class="phase-top">
+                <span class="phase-days mono">Days 06 to 15</span>
+                <span class="tag tag-stone">Standalone Repo</span>
+              </div>
+              <h4 class="phase-heading">Core Loop in Production Code</h4>
+              <p class="phase-desc">A senior LCA product lead, craft designer, and AI product engineer build the real product standalone on clean modern infrastructure while your core team stays focused on today&rsquo;s revenue.</p>
+            </div>
+            <p class="phase-out mono">Output: Daily clickable deploys</p>
+          </article>
+
+          <article class="phase-card">
+            <div>
+              <div class="phase-top">
+                <span class="phase-days mono">Days 16 to 24</span>
+                <span class="tag tag-stone">Observed Pull</span>
+              </div>
+              <h4 class="phase-heading">Live Customer Sessions</h4>
+              <p class="phase-desc">Real target buyers use the live product. We instrument completion and repeat pull, fix friction daily in code, and cut anything customers ignore.</p>
+            </div>
+            <p class="phase-out mono">Output: Verified customer usage data</p>
+          </article>
+
+          <article class="phase-card">
+            <div>
+              <div class="phase-top">
+                <span class="phase-days mono">Days 25 to 30</span>
+                <span class="tag tag-forest">Full Handover</span>
+              </div>
+              <h4 class="phase-heading">Keep the Product &amp; the Factory</h4>
+              <p class="phase-desc">You own 100% of the production repo and designs from Day 1, plus we transfer the project brain, custom skill files, and calibrated 20-persona SUPS lab wired to that codebase.</p>
+            </div>
+            <p class="phase-out mono">Output: Live v1 + working AI harness</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="offer-footer-bar">
+        <div class="offer-footer-text">
+          <p class="offer-footer-title">What happens on Day 31?</p>
+          <p class="offer-footer-sub">Your team takes the repo and factory and runs solo, or a Forward-Deployed LCA Product Pod stays embedded quarter by quarter to scale v1 and spin up Bets #2 and #3 until your people run at full speed.</p>
+        </div>
+        <div class="offer-actions">
+          <a class="pill" href="spinout.html">
+            <span>Full offer details</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="8 7 17 7 17 16"/>
+            </svg>
+          </a>
+          <a class="pill pill-ghost-light" href="spinout.html#handover">
+            <span>See Day-30 handover</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="8 7 17 7 17 16"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 003 / SELECTED WORK -->
+    <section class="paper-section work" id="projects">
+      <span class="index-tag">003 / SELECTED WORK</span>
+      <div class="section-head-row">
+        <h2 class="section-heading">Built with category <span class="lca-em">leaders</span></h2>
+        <span class="section-meta">2020 TO 2026 &middot; C-SUITE COUNTERPARTS</span>
+      </div>
+
+      <div class="work-grid">
+        <!-- Case 1: Dropbox -->
+        <article class="work-card">
+          <div class="work-panel">
+            <img src="../assets/custom/work-dropbox.jpg" alt="Translucent spatial glass planes connected by glowing sky-cyan and emerald semantic constellation lines">
+            <div class="case-hud-top">
+              <span class="case-pill-dark mono">DROPBOX</span>
+              <span class="tag tag-energy">AI Company Shift</span>
+            </div>
+            <div class="case-mini-ui" aria-hidden="true">
+              <div class="cm-head">
+                <span>Spatial Knowledge Index</span>
+                <span class="cm-status">Live</span>
+              </div>
+              <div class="cm-row">
+                <span>Cross-workspace synthesis</span>
+                <span class="cm-chip">14.2k docs</span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag tag-stone">North Star Architecture</span>
+              </div>
+              <h3 class="work-title">Reimagining Dropbox from SaaS to AI company</h3>
+            </div>
+            <p class="work-role mono">Counterpart: President</p>
+          </div>
+        </article>
+
+        <!-- Case 2: Shopify -->
+        <article class="work-card">
+          <div class="work-panel">
+            <img src="../assets/custom/work-shopify.jpg" alt="Sculpted optical glass ring with spiraling warm ochre-gold and bioluminescent emerald ribbons">
+            <div class="case-hud-top">
+              <span class="case-pill-dark mono">SHOPIFY</span>
+              <span class="tag tag-forest">Creator Wedge</span>
+            </div>
+            <div class="case-mini-ui" aria-hidden="true">
+              <div class="cm-head">
+                <span>Creator Commerce Loop</span>
+                <span class="cm-status">Validated</span>
+              </div>
+              <div class="cm-row">
+                <span>Audience-to-checkout wedge</span>
+                <span class="cm-chip">New SKU</span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag tag-stone">0-to-1 Product</span>
+              </div>
+              <h3 class="work-title">Concepted and designed a new product for creators</h3>
+            </div>
+            <p class="work-role mono">Counterpart: Head of Strategic Expansion</p>
+          </div>
+        </article>
+
+        <!-- Case 3: Nike -->
+        <article class="work-card">
+          <div class="work-panel">
+            <img src="../assets/custom/work-nike.jpg" alt="Aerodynamic wind-tunnel ribbons of emerald green, warm sand ochre, and off-white across dark slate">
+            <div class="case-hud-top">
+              <span class="case-pill-dark mono">NIKE</span>
+              <span class="tag tag-forest">Innovation Lab</span>
+            </div>
+            <div class="case-mini-ui" aria-hidden="true">
+              <div class="cm-head">
+                <span>Lab Concept Triage</span>
+                <span class="cm-status">3 Bets</span>
+              </div>
+              <div class="cm-row">
+                <span>Rapid athlete signal loop</span>
+                <span class="cm-chip">Verified</span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag tag-stone">Lab Validation</span>
+              </div>
+              <h3 class="work-title">Discovered, designed, and validated new lab concepts</h3>
+            </div>
+            <p class="work-role mono">Counterpart: Global GM</p>
+          </div>
+        </article>
+
+        <!-- Case 4: Slack -->
+        <article class="work-card">
+          <div class="work-panel">
+            <img src="../assets/custom/work-slack.jpg" alt="Four glowing cyan, emerald, and warm ochre glass conduits braiding through a fluted optical switchboard">
+            <div class="case-hud-top">
+              <span class="case-pill-dark mono">SLACK</span>
+              <span class="tag tag-energy">Agent OS</span>
+            </div>
+            <div class="case-mini-ui" aria-hidden="true">
+              <div class="cm-head">
+                <span>Multiplayer Workstreams</span>
+                <span class="cm-status">Active</span>
+              </div>
+              <div class="cm-row">
+                <span>@release-agent &middot; 2 approvals</span>
+                <span class="cm-chip">In-thread</span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag tag-stone">Agent Operating System</span>
+              </div>
+              <h3 class="work-title">Designed Slack&rsquo;s future as an agent operating system</h3>
+            </div>
+            <p class="work-role mono">Counterpart: SVP Innovation</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="counterparts-table-wrap" aria-label="Additional Counterparts">
+        <div class="counterpart-row">
+          <span class="cp-role mono">Chief Product Officer</span>
+          <span class="cp-company">Grammarly</span>
+          <span class="cp-desc">Designed its shift from single writing layer to an AI-native, multi-agent assistant</span>
+        </div>
+        <div class="counterpart-row">
+          <span class="cp-role mono">CPO &amp; CTO</span>
+          <span class="cp-company">Paramount</span>
+          <span class="cp-desc">Partnered with its innovation lab on interactive entertainment and AI formats</span>
+        </div>
+        <div class="counterpart-row">
+          <span class="cp-role mono">Chief Executive Officer</span>
+          <span class="cp-company">Gamma</span>
+          <span class="cp-desc">Designed and shipped its visual storytelling system used across millions of decks</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 004 / FIELD NOTES -->
+    <section class="paper-section notes" id="writing">
+      <span class="index-tag">004 / FIELD NOTES &amp; LABS</span>
+      <div class="section-head-row">
+        <h2 class="section-heading">What our lab is testing <span class="lca-em">right now</span></h2>
+        <span class="section-meta">LCA PUBLIC R&amp;D &amp; INTERNAL HARNESSES</span>
+      </div>
+
+      <div class="notes-grid">
+        <a class="note-cell" href="#field-notes">
+          <div class="note-img-frame">
+            <img src="../assets/custom/note-01-software-factory.jpg" alt="Isometric emerald glass software factory assembly tracks emerging from a crystalline memory core">
+            <span class="note-badge mono">REPO + SKILLS</span>
+          </div>
+          <div class="note-body">
+            <span class="note-meta mono">Software Factories</span>
+            <h3 class="note-title">How to set up a product team&rsquo;s software factory</h3>
+            <p class="note-summary">Wiring project brains, spacing and craft skills, and parallel coding agents so a 3-person pod ships like 20.</p>
+          </div>
+        </a>
+
+        <a class="note-cell" href="#field-notes">
+          <div class="note-img-frame">
+            <img src="../assets/custom/note-02-sups-personas.jpg" alt="Five by four matrix of twenty distinct illuminated emerald, sky-cyan, and warm ochre geometric glass totems">
+            <span class="note-badge mono">9-MIN BUYER LAB</span>
+          </div>
+          <div class="note-body">
+            <span class="note-meta mono">SUPS Studio</span>
+            <h3 class="note-title">Running 20 calibrated synthetic buyers in 9 minutes</h3>
+            <p class="note-summary">How we calibrate browser-driving personas on real interview transcripts to kill weak flows before live sessions.</p>
+          </div>
+        </a>
+
+        <a class="note-cell" href="#field-notes">
+          <div class="note-img-frame">
+            <img src="../assets/custom/note-03-app-inversion.jpg" alt="Flat rectangular app frames dissolving through an emerald-cyan optical lens into a unified ribbon of light">
+            <span class="note-badge mono">AGENT STOREFRONTS</span>
+          </div>
+          <div class="note-body">
+            <span class="note-meta mono">Agent Surfaces</span>
+            <h3 class="note-title">The App Inversion &amp; agent storefronts</h3>
+            <p class="note-summary">How brands get discovered, trusted, and paid when personal agents do the shopping instead of humans opening apps.</p>
+          </div>
+        </a>
+
+        <a class="note-cell" href="#field-notes">
+          <div class="note-img-frame">
+            <img src="../assets/custom/note-04-multiplayer-agents.jpg" alt="Circular smoked-glass table where two warm ochre light arcs meet over an emerald backstage harmony prism">
+            <span class="note-badge mono">GROUP-CHAT LAB</span>
+          </div>
+          <div class="note-body">
+            <span class="note-meta mono">Beyond Blank Chat</span>
+            <h3 class="note-title">Multiplayer agents in group chats &amp; continuous context</h3>
+            <p class="note-summary">Designing agents that act as private backstage counsel and neutral deal brokers inside real human conversations.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 005 / OPERATING PRINCIPLES -->
+    <section class="paper-section principles" id="principles">
+      <span class="index-tag">005 / HOW WE OPERATE</span>
+      <div class="section-head-row">
+        <h2 class="section-heading">Six rules behind every engagement</h2>
+        <span class="section-meta">LCA STUDIO STANDARD</span>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle-row">
+          <span class="principle-num">01</span>
+          <p class="principle-text"><strong>Ship working software in week one.</strong>Every engagement puts interactive software in front of synthetic and live human buyers within five days.</p>
+        </div>
+
+        <div class="principle-row">
+          <span class="principle-num">02</span>
+          <p class="principle-text"><strong>Protect your core engineering roadmap.</strong>We align stack rules with your technical lead in 30 minutes, then build standalone so zero engineers leave Q1 commitments.</p>
+        </div>
+
+        <div class="principle-row">
+          <span class="principle-num">03</span>
+          <p class="principle-text"><strong>Synthetic speed paired with real human proof.</strong>SUPS filters weak concepts in nine minutes; real target buyers verify every surviving bet before scale-up.</p>
+        </div>
+
+        <div class="principle-row">
+          <span class="principle-num">04</span>
+          <p class="principle-text"><strong>You own the code and the factory from Day 1.</strong>Every repo, design token, project brain, custom skill file, and buyer persona transfers cleanly to your builders.</p>
+        </div>
+
+        <div class="principle-row">
+          <span class="principle-num">05</span>
+          <p class="principle-text"><strong>Senior Tiger Pods only.</strong>Small senior crews armed with custom agent harnesses outperform bloated six-department committees every time.</p>
+        </div>
+
+        <div class="principle-row">
+          <span class="principle-num">06</span>
+          <p class="principle-text"><strong>We graduate when your team runs it solo.</strong>Whether we step out on Day 30 or stay embedded for two quarters, the goal is a product and harness your people own.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-cta-grid">
+        <h2 class="footer-headline">Have a 2027 bet sitting <span class="lca-em" style="color:var(--lca-energy)">stuck</span> on your roadmap?</h2>
+        <div class="footer-cta-side">
+          <p class="footer-lead">LCA was established in 2020. We take on a small number of 30-day spinouts and embedded partnerships each quarter. Send two sentences on what you want live in 30 days.</p>
+          <div class="offer-actions">
+            <a class="pill" href="mailto:hello@latecheckout.agency?subject=30-Day%20Product%20Spinout">
+              <span>Email hello@latecheckout.agency</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="8 7 17 7 17 16"/>
+              </svg>
+            </a>
+            <a class="pill pill-ghost-light" href="spinout.html">
+              <span>See the 30-Day Spinout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal mono">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <svg class="lca-mark" viewBox="0 0 1500 651" style="width:48px;height:21px;color:#F4F3EF;"><use href="#lca-logo" fill="currentColor"/></svg>
+          <span>&copy; 2026 LATE CHECKOUT AGENCY</span>
+        </div>
+        <span>MONTREAL &middot; TORONTO &middot; NEW YORK</span>
+        <div class="footer-links-inline">
+          <a href="spinout.html">30-Day Spinout</a>
+          <a href="spinout.html#terms">Executive Terms</a>
+          <a href="#field-notes">Field Notes</a>
+          <a href="https://x.com/meetLCA" target="_blank" rel="noopener noreferrer">X (@meetLCA)</a>
+          <a href="https://www.linkedin.com/company/late-checkout/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced) {
+          document.documentElement.classList.add("js-animate");
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.documentElement.classList.add("hero-ready");
+            });
+          });
+        }
+      } catch (e) {
+        document.documentElement.classList.remove("js-animate");
+      }
+    })();
+  </script>
+</body>
+</html>
